@@ -1,6 +1,6 @@
 Model Information:
 * title:	Gaming Desktop PC
-* source:	https://sketchfab.com/3d-models/gaming-desktop-pc-d1d8282c9916438091f11aeb28787b66
+* source:	https://sketchfab.com/3d-models/old-computer-68938830bb254ec8828f655c3c056ba6
 * author:	Yolala1232 (https://sketchfab.com/Yolala1232)
 
 Model License:

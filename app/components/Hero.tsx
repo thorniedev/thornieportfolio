@@ -13,10 +13,10 @@ const Hero = () => {
 				</div>
 				<div>
 					<h1 className="heroHeadText text-white">
-						Hi, I&apos;m <span className="text-[#915EFF] ">Thornie</span>
+					Hi, I&apos;m <span className="text-[#915EFF] ">KI CHANTHORN</span>
 					</h1>
 					<p className="heroSubText">
-						A Software Engineer
+						Full Stack Developer
 					</p>
 				</div>
 			</div>

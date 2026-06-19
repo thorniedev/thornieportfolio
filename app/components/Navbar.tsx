@@ -52,7 +52,7 @@ const Navbar = () => {
 						/>
 					</Link>
 					<p className="text-white text-[25px] font-bold cursor-pointer flex ml-5">
-						KDEB-IT &nbsp; <span className="sm:block hidden ">| ThornieDev</span>
+					KI CHANTHORN &nbsp; <span className="sm:block hidden ">| @ThornieDev</span>
 					</p>
 				</div>
 
