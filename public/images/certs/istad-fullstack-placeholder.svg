@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" width="1200" height="840" role="img" aria-label="Full-Stack Web Development Program Certificate">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07120B"/>
+      <stop offset="50%" stop-color="#0C1B12"/>
+      <stop offset="100%" stop-color="#06100A"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6DB33F"/>
+      <stop offset="50%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#6DB33F"/>
+    </linearGradient>
+    <linearGradient id="sealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6DB33F" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.08"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#6DB33F" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="840" fill="url(#bgGrad)"/>
+  <rect width="1200" height="840" fill="url(#grid)"/>
+  <rect x="36" y="36" width="1128" height="768" rx="18" fill="none" stroke="url(#accentGrad)" stroke-width="2" stroke-opacity="0.55"/>
+  <rect x="54" y="54" width="1092" height="732" rx="12" fill="none" stroke="#6DB33F" stroke-width="1" stroke-opacity="0.24" stroke-dasharray="8 6"/>
+  <path d="M 72 108 L 72 72 L 108 72" fill="none" stroke="#6DB33F" stroke-width="3"/>
+  <path d="M 1092 72 L 1128 72 L 1128 108" fill="none" stroke="#6DB33F" stroke-width="3"/>
+  <path d="M 72 732 L 72 768 L 108 768" fill="none" stroke="#6DB33F" stroke-width="3"/>
+  <path d="M 1092 768 L 1128 768 L 1128 732" fill="none" stroke="#6DB33F" stroke-width="3"/>
+  <g transform="translate(600, 128)" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <rect x="-270" y="-22" width="540" height="34" rx="17" fill="#0F2316" stroke="#6DB33F" stroke-opacity="0.45"/>
+    <text y="0" fill="#86EFAC" font-size="13" font-weight="600" letter-spacing="3">MPTC  •  CBRD FUND  •  ISTAD CAMBODIA</text>
+  </g>
+  <g transform="translate(600, 220)" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">
+    <text y="0" fill="#94A3B8" font-size="15" font-weight="600" letter-spacing="6">CERTIFICATE OF COMPLETION</text>
+    <text y="46" fill="#F0FDF4" font-size="34" font-weight="800" letter-spacing="1">FULL-STACK WEB DEVELOPMENT PROGRAM</text>
+    <rect x="-140" y="68" width="280" height="3" rx="1.5" fill="url(#accentGrad)"/>
+  </g>
+  <g transform="translate(600, 348)" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">
+    <text y="0" fill="#94A3B8" font-size="14" letter-spacing="3">AWARDED TO</text>
+    <text y="64" fill="#FFFFFF" font-size="54" font-weight="800" letter-spacing="1.5">KIM CHANTHORN</text>
+    <text y="106" fill="#A7F3D0" font-size="17" font-weight="500">Generation 2 Scholar • Supported by MPTC &amp; CBRD Fund</text>
+  </g>
+  <g transform="translate(600, 505)" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">
+    <text y="0" fill="#CBD5E1" font-size="16">Java &amp; Spring Boot APIs, OAuth2 / Keycloak IAM, Next.js Progressive Web Applications,</text>
+    <text y="26" fill="#CBD5E1" font-size="16">PostgreSQL, PostGIS, Meilisearch, and Automated AWS CI/CD Delivery.</text>
+  </g>
+  <g transform="translate(600, 578)" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#86EFAC">
+    <rect x="-350" y="-18" width="130" height="28" rx="6" fill="#0F2417" stroke="#6DB33F" stroke-opacity="0.4"/>
+    <text x="-285" y="0">SPRING BOOT</text>
+    <rect x="-206" y="-18" width="130" height="28" rx="6" fill="#0F2417" stroke="#6DB33F" stroke-opacity="0.4"/>
+    <text x="-141" y="0">NEXT.JS PWA</text>
+    <rect x="-62" y="-18" width="124" height="28" rx="6" fill="#0F2417" stroke="#6DB33F" stroke-opacity="0.4"/>
+    <text x="0" y="0">KEYCLOAK IAM</text>
+    <rect x="76" y="-18" width="130" height="28" rx="6" fill="#0F2417" stroke="#6DB33F" stroke-opacity="0.4"/>
+    <text x="141" y="0">POSTGRESQL</text>
+    <rect x="220" y="-18" width="130" height="28" rx="6" fill="#0F2417" stroke="#6DB33F" stroke-opacity="0.4"/>
+    <text x="285" y="0">DOCKER &amp; AWS</text>
+  </g>
+  <g transform="translate(150, 690)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <line x1="0" y1="0" x2="230" y2="0" stroke="#6DB33F" stroke-opacity="0.45"/>
+    <text x="0" y="24" fill="#F0FDF4" font-size="13" font-weight="600">ISSUED: SEPTEMBER 2026</text>
+    <text x="0" y="44" fill="#94A3B8" font-size="12">PHNOM PENH, CAMBODIA</text>
+  </g>
+  <g transform="translate(600, 690)">
+    <polygon points="0,-54 47,-27 47,27 0,54 -47,27 -47,-27" fill="url(#sealGrad)" stroke="#6DB33F" stroke-width="2"/>
+    <polygon points="0,-40 35,-20 35,20 0,40 -35,20 -35,-20" fill="none" stroke="#34D399" stroke-width="1" stroke-dasharray="4 3"/>
+    <text y="-3" text-anchor="middle" fill="#86EFAC" font-family="ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1.5">VERIFIED</text>
+    <text y="14" text-anchor="middle" fill="#F0FDF4" font-family="ui-monospace, monospace" font-size="13" font-weight="800">ISTAD</text>
+  </g>
+  <g transform="translate(820, 690)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <line x1="0" y1="0" x2="230" y2="0" stroke="#6DB33F" stroke-opacity="0.45"/>
+    <text x="0" y="24" fill="#F0FDF4" font-size="13" font-weight="600">ID: ISTAD-FSWD-G2-2026</text>
+    <text x="0" y="44" fill="#6DB33F" font-size="11">DIGITAL RECORD</text>
+  </g>
+</svg>

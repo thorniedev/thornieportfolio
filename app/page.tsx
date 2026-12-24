@@ -1,31 +1,34 @@
-import {
-	About,
-	Contact,
-	Experience,
-	Feedbacks,
-	Hero,
-	Navbar,
-	Tech,
-	Works,
-	StarsCanvas,
-} from "./components";
+import AboutSection from "@/src/components/AboutSection";
+import CertificationsSection from "@/src/components/CertificationsSection";
+import ContactSection from "@/src/components/ContactSection";
+import ContributionsSection from "@/src/components/ContributionsSection";
+import EducationSection from "@/src/components/EducationSection";
+import Footer from "@/src/components/Footer";
+import HeroDashboard from "@/src/components/HeroDashboard";
+import Navbar from "@/src/components/Navbar";
+import ProjectsSection from "@/src/components/ProjectsSection";
+import ScrollProgressCore from "@/src/components/ScrollProgressCore";
+import TechStackSection from "@/src/components/TechStackSection";
 
 export default function Home() {
 	return (
-		<div className="relative z-0 bg-primary font-sans">
-			<div className="bg-hero-pattern bg-cover bg-no-repeat bg-center">
-				<Navbar />
-				<Hero />
-			</div>
-			<About />
-			<Experience />
-			<Tech />
-			<Works />
-			<Feedbacks />
-			<div className="relative z-0">
-				<Contact />
-				<StarsCanvas />
-			</div>
+		<div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+			<Navbar />
+
+			<main id="main-content">
+				<HeroDashboard />
+				<AboutSection />
+				<EducationSection />
+				<TechStackSection />
+				<CertificationsSection />
+				<ProjectsSection />
+				<ContributionsSection />
+				<ContactSection />
+			</main>
+
+			<Footer />
+
+			<ScrollProgressCore />
 		</div>
 	);
 }
