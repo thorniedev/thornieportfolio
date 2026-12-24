@@ -8,7 +8,7 @@ import {
 	useSpring,
 	useTransform,
 } from "framer-motion";
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowRight, Download, Layers, Mail, Sparkles } from "lucide-react";
 import Image from "next/image";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { BorderBeam } from "@/src/components/magicui/border-beam";
@@ -21,7 +21,7 @@ function ServiceMeshCard() {
 	const mesh = PROFILE.serviceMeshTelemetry;
 
 	return (
-		<MagicCard className="p-6 h-full">
+		<MagicCard className="h-full p-6">
 			<div className="flex h-full flex-col justify-between">
 				<div>
 					<div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3.5">
@@ -39,7 +39,7 @@ function ServiceMeshCard() {
 						</span>
 					</div>
 
-					<div className="relative mt-4 flex flex-col items-center justify-center overflow-hidden theme-inner border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-5">
+					<div className="theme-inner relative mt-4 flex flex-col items-center justify-center overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-5">
 						<svg
 							viewBox="0 0 240 132"
 							className="h-32 w-full max-w-[240px]"
@@ -130,7 +130,7 @@ function ServiceMeshCard() {
 										{metric.value}
 									</span>
 								</div>
-								<div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[var(--bg-recessed)] border border-[var(--border-subtle)]">
+								<div className="mt-1.5 h-2 w-full overflow-hidden rounded-full border border-[var(--border-subtle)] bg-[var(--bg-recessed)]">
 									<motion.div
 										initial={{ scaleX: 0 }}
 										animate={{ scaleX: metric.percent / 100 }}
@@ -220,7 +220,7 @@ function EngineerPassCard() {
 							width={20}
 							height={20}
 							alt=""
-							className="h-5 w-5 object-contain"
+							className="h-5 w-5 object-contain brightness-125"
 						/>
 						<span className="font-mono text-xs font-semibold text-[var(--accent-primary)]">
 							ENGINEER PASS
@@ -258,7 +258,7 @@ function EngineerPassCard() {
 						{PROFILE.passRole}
 					</span>
 
-					<div className="mt-5 grid w-full grid-cols-2 gap-3 theme-inner border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5 text-left text-xs">
+					<div className="theme-inner mt-5 grid w-full grid-cols-2 gap-3 border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5 text-left text-xs">
 						<div>
 							<span className="block text-[var(--text-muted)]">Focus</span>
 							<span className="mt-0.5 block font-semibold text-[var(--text-primary)]">
@@ -368,13 +368,14 @@ function SpringBootTerminalColumn() {
 
 export default function HeroDashboard() {
 	const { openCvModal } = useCvModal();
+	const banner = PROFILE.heroBanner;
 	const [selectedDomainId, setSelectedDomainId] = useState(
-		PROFILE.heroBanner.domains[0].id,
+		banner.domains[0].id,
 	);
 
 	const activeDomain =
-		PROFILE.heroBanner.domains.find((item) => item.id === selectedDomainId) ??
-		PROFILE.heroBanner.domains[0];
+		banner.domains.find((item) => item.id === selectedDomainId) ??
+		banner.domains[0];
 
 	return (
 		<section
@@ -400,89 +401,256 @@ export default function HeroDashboard() {
 					</div>
 				</div>
 
-				<MagicCard className="bg-blueprint-dots mt-8 p-6 sm:p-10">
-					<div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-						<div className="max-w-3xl">
-							<div className="inline-flex items-center gap-2 rounded-full border border-[var(--status-up-border)] bg-[var(--status-up-soft)] px-3.5 py-1.5">
+				<div className="control-card bg-control-grid relative mt-8 overflow-hidden">
+					<div
+						aria-hidden="true"
+						style={{
+							background:
+								"radial-gradient(ellipse at 50% 44%, var(--accent-soft-strong) 0%, transparent 66%)",
+						}}
+						className="pointer-events-none absolute inset-0"
+					/>
+
+					<svg
+						viewBox="0 0 1200 540"
+						className="pointer-events-none absolute inset-0 h-full w-full"
+						aria-hidden="true"
+					>
+						<g transform="rotate(-14 600 270)">
+							<ellipse
+								cx="600"
+								cy="270"
+								rx="430"
+								ry="155"
+								fill="none"
+								stroke="var(--accent-primary)"
+								strokeOpacity="0.22"
+								strokeWidth="1.2"
+							/>
+							<ellipse
+								cx="600"
+								cy="270"
+								rx="395"
+								ry="135"
+								fill="none"
+								stroke="var(--accent-primary)"
+								strokeOpacity="0.28"
+								strokeWidth="1.1"
+								strokeDasharray="6 8"
+							/>
+						</g>
+						<circle
+							cx="320"
+							cy="146"
+							r="4"
+							fill="var(--accent-secondary)"
+							fillOpacity="0.85"
+						/>
+						<circle
+							cx="840"
+							cy="112"
+							r="4.5"
+							fill="var(--accent-primary)"
+							fillOpacity="0.85"
+						/>
+						<circle
+							cx="192"
+							cy="268"
+							r="3"
+							fill="var(--accent-primary)"
+							fillOpacity="0.65"
+						/>
+						<circle
+							cx="1045"
+							cy="340"
+							r="3.5"
+							fill="var(--accent-secondary)"
+							fillOpacity="0.75"
+						/>
+					</svg>
+
+					<div
+						aria-hidden="true"
+						className="animate-float-slow pointer-events-none absolute right-8 top-1/2 hidden -translate-y-1/2 lg:flex"
+					>
+						<div className="relative flex h-12 w-12 items-center justify-center">
+							<span
+								style={{ backgroundColor: "var(--accent-glow)" }}
+								className="absolute inset-0 rounded-full blur-lg"
+							/>
+							<Image
+								src={PROFILE.brandLogoPath}
+								width={38}
+								height={38}
+								alt=""
+								className="relative z-10 h-9 w-9 object-contain brightness-125"
+							/>
+						</div>
+					</div>
+
+					<div className="relative z-10 px-5 pt-5 pb-8 sm:px-10 sm:pt-7 sm:pb-11">
+						<div className="flex items-start justify-between gap-4">
+							<div className="flex items-start gap-2.5">
 								<span
-									className="h-2 w-2 rounded-full bg-[var(--status-up)]"
 									aria-hidden="true"
+									className="mt-0.5 h-3.5 w-3.5 shrink-0 border-l-2 border-t-2 border-[var(--accent-primary)] opacity-75"
 								/>
-								<span className="text-xs font-semibold text-[var(--status-up)]">
-									{PROFILE.heroBanner.badge}
+								<span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+									{banner.topLeftMeta}
 								</span>
 							</div>
 
-							<h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[50px] lg:leading-[1.15]">
-								{PROFILE.heroBanner.headlinePrefix}{" "}
-								<span className="text-[var(--accent-primary)]">
-									{PROFILE.heroBanner.headlineCode}
-								</span>{" "}
-								{PROFILE.heroBanner.headlineConnector}{" "}
-								<span className="underline decoration-[var(--accent-primary)] decoration-2 underline-offset-8">
-									{PROFILE.heroBanner.headlineScale}
+							<div className="hidden items-start gap-2.5 sm:flex">
+								<span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+									{banner.topRightMeta}
+								</span>
+								<span
+									aria-hidden="true"
+									className="mt-0.5 h-3.5 w-3.5 shrink-0 border-r-2 border-t-2 border-[var(--accent-primary)] opacity-75"
+								/>
+							</div>
+						</div>
+
+						<div className="mx-auto mt-6 flex max-w-4xl flex-col items-center text-center sm:mt-8">
+							<div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-card-hover)] bg-[var(--accent-soft)] px-4 py-1.5 shadow-[0_0_24px_var(--accent-soft)]">
+								<Sparkles className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
+								<span className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent-primary)] sm:text-xs">
+									{banner.badge}
+								</span>
+							</div>
+
+							<h1 className="mt-6 font-extrabold tracking-tight">
+								<span className="block text-3xl text-[var(--text-primary)] sm:text-5xl lg:text-[56px] lg:leading-[1.12]">
+									{banner.headlineName}
+								</span>
+								<span className="mt-1.5 block text-2xl text-[var(--text-secondary)] sm:text-5xl lg:text-[52px] lg:leading-[1.16]">
+									{banner.headlineMiddlePrefix}{" "}
+									<span className="font-mono text-[var(--accent-primary)] drop-shadow-[0_0_22px_var(--accent-glow)]">
+										{banner.headlineCode}
+									</span>{" "}
+									{banner.headlineConnector}
+								</span>
+								<span className="mt-1.5 block text-3xl sm:text-5xl lg:text-[56px] lg:leading-[1.14]">
+									<span className="font-mono text-[var(--accent-primary)] drop-shadow-[0_0_26px_var(--accent-glow)]">
+										{banner.headlineScale}
+									</span>
+									<span className="text-[var(--text-secondary)]"> .</span>
 								</span>
 							</h1>
 
-							<div
-								role="tablist"
-								aria-label="Core architecture domains"
-								className="mt-6 flex flex-wrap items-center gap-2.5"
-							>
-								{PROFILE.heroBanner.domains.map((domain) => {
-									const isActive = domain.id === activeDomain.id;
-									return (
-										<button
-											key={domain.id}
-											type="button"
-											role="tab"
-											aria-selected={isActive}
-											onClick={() => setSelectedDomainId(domain.id)}
-											className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-all ${
-												isActive
-													? "border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[var(--accent-on-primary)]"
-													: "border-[var(--border-card)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-card-hover)] hover:text-[var(--text-primary)]"
-											}`}
-										>
-											{domain.label}
-										</button>
-									);
-								})}
+							<p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+								{banner.subtitle}
+							</p>
+
+							<div className="mt-7 flex flex-col items-center">
+								<div
+									role="tablist"
+									aria-label="Core architecture domains"
+									className="inline-flex flex-wrap items-center justify-center gap-1 rounded-full border border-[var(--border-card)] bg-[var(--bg-recessed)]/90 p-1"
+								>
+									{banner.domains.map((domain) => {
+										const isActive = domain.id === activeDomain.id;
+										return (
+											<button
+												key={domain.id}
+												type="button"
+												role="tab"
+												aria-selected={isActive}
+												onClick={() => setSelectedDomainId(domain.id)}
+												className={`rounded-full px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] transition-all ${
+													isActive
+														? "border border-[var(--border-card-hover)] bg-[var(--accent-soft-strong)] text-[var(--accent-primary)] shadow-sm"
+														: "border border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+												}`}
+											>
+												{domain.label}
+											</button>
+										);
+									})}
+								</div>
+
+								<p
+									role="tabpanel"
+									className="mt-2.5 font-mono text-xs text-[var(--accent-primary)]"
+								>
+									{activeDomain.detail}
+								</p>
 							</div>
 
-							<p
-								role="tabpanel"
-								className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]"
-							>
-								{activeDomain.detail}
-							</p>
+							<div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+								<a
+									href="#projects"
+									className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-[var(--accent-primary)] px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-on-primary)] shadow-[0_0_28px_var(--accent-glow)] transition-transform hover:-translate-y-0.5"
+								>
+									<Layers className="h-4 w-4" />
+									<span>EXPLORE PROJECTS</span>
+									<ArrowRight className="h-4 w-4" />
+								</a>
+
+								<button
+									type="button"
+									onClick={openCvModal}
+									className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-card)] bg-[var(--bg-recessed)]/85 px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)] transition-colors hover:border-[var(--border-card-hover)] hover:bg-[var(--accent-soft)]"
+								>
+									<Download className="h-4 w-4 text-[var(--accent-primary)]" />
+									<span>PREVIEW RESUME</span>
+								</button>
+
+								<a
+									href="#contact"
+									className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-card)] bg-[var(--bg-recessed)]/85 px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)] transition-colors hover:border-[var(--border-card-hover)] hover:bg-[var(--accent-soft)]"
+								>
+									<Mail className="h-4 w-4 text-[var(--accent-primary)]" />
+									<span>OPEN COMMS</span>
+								</a>
+							</div>
 						</div>
 
-						<div className="flex flex-wrap items-center gap-3 shrink-0">
-							<a
-								href="#projects"
-								className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-5 py-3 text-sm font-semibold text-[var(--accent-on-primary)] transition-opacity hover:opacity-90"
-							>
-								<span>Explore Projects</span>
-								<ArrowRight className="h-4 w-4" />
-							</a>
-							<button
-								type="button"
-								onClick={openCvModal}
-								className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-card)] bg-[var(--bg-elevated)] px-4 py-3 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-card-hover)] hover:bg-[var(--accent-soft)]"
-							>
-								<FileText className="h-4 w-4 text-[var(--accent-primary)]" />
-								<span>Preview CV</span>
-							</button>
-							<a
-								href="#contact"
-								className="inline-flex items-center justify-center rounded-xl border border-[var(--border-card)] bg-[var(--bg-surface)] px-4 py-3 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-card-hover)] hover:text-[var(--text-primary)]"
-							>
-								Contact Me
-							</a>
+						<div
+							aria-hidden="true"
+							className="mt-6 flex items-end justify-between"
+						>
+							<span className="h-3.5 w-3.5 border-b-2 border-l-2 border-[var(--accent-primary)] opacity-75" />
+							<span className="h-3.5 w-3.5 border-b-2 border-r-2 border-[var(--accent-primary)] opacity-75" />
 						</div>
 					</div>
-				</MagicCard>
+
+					<div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] bg-[var(--bg-recessed)]/90 px-5 py-3.5 font-mono text-[11px] uppercase tracking-[0.14em] sm:px-10">
+						<div className="inline-flex items-center gap-2 font-semibold text-[var(--text-primary)]">
+							<span
+								className="animate-actuator-pulse h-2 w-2 rounded-full bg-[var(--status-up)]"
+								aria-hidden="true"
+							/>
+							<span>{banner.availabilityStatus}</span>
+						</div>
+
+						<div className="text-[var(--text-muted)]">
+							<span>FOCUS: </span>
+							<strong className="font-semibold text-[var(--text-primary)]">
+								{banner.focusPlan}
+							</strong>
+						</div>
+
+						<div className="hidden text-[var(--text-muted)] lg:block">
+							<span>ENGINEER: </span>
+							<strong className="font-semibold text-[var(--text-primary)]">
+								{banner.engineerPayload}
+							</strong>
+						</div>
+
+						<div className="inline-flex items-center gap-2.5">
+							<span className="text-[var(--text-muted)]">
+								{banner.healthLabel}
+							</span>
+							<span className="h-1.5 w-16 overflow-hidden rounded-full bg-[var(--bg-chip)]">
+								<span className="block h-full w-[96%] rounded-full bg-[var(--accent-primary)]" />
+							</span>
+							<span className="font-semibold text-[var(--accent-primary)]">
+								{banner.healthValue}
+							</span>
+						</div>
+					</div>
+				</div>
 			</div>
 		</section>
 	);

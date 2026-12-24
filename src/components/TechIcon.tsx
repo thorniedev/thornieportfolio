@@ -9,6 +9,8 @@ import {
 	SiElasticsearch,
 	SiFastapi,
 	SiFlutter,
+	SiGit,
+	SiGithub,
 	SiGithubactions,
 	SiGooglecloud,
 	SiJenkins,
@@ -57,7 +59,7 @@ const BRAND_COLORS: Record<TechIconKey, string> = {
 	microservices: "#22D3EE",
 	eda: "#A78BFA",
 	cqrs: "#F59E0B",
-	kafka: "#38BDF8",
+	kafka: "#0EA5E9",
 	debezium: "#48B5E5",
 	postgresql: "#4169E1",
 	mongodb: "#47A248",
@@ -87,6 +89,8 @@ const BRAND_COLORS: Record<TechIconKey, string> = {
 	cloudflare: "#F38020",
 	keycloak: "#00B8E3",
 	stripe: "#635BFF",
+	git: "#F05032",
+	github: "currentColor",
 };
 
 export default function TechIcon({
@@ -420,5 +424,9 @@ export default function TechIcon({
 			return (
 				<SiStripe className={className} style={style} aria-hidden="true" />
 			);
+		case "git":
+			return <SiGit className={className} style={style} aria-hidden="true" />;
+		case "github":
+			return <SiGithub className={className} aria-hidden="true" />;
 	}
 }

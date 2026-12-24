@@ -42,7 +42,9 @@ export type TechIconKey =
 	| "nexus"
 	| "cloudflare"
 	| "keycloak"
-	| "stripe";
+	| "stripe"
+	| "git"
+	| "github";
 
 export type ProficiencyLevel = "CORE" | "PRODUCTION" | "ADVANCED";
 
@@ -270,29 +272,36 @@ export const PROFILE = {
 	],
 
 	heroBanner: {
-		badge: "Available for Software Engineering Roles",
-		headlinePrefix: "Kim Chanthorn builds resilient systems from",
+		topLeftMeta: "RUNTIME: JAVA 25 LTS // SPRING BOOT 4.1",
+		topRightMeta: "LATENCY: 18MS // ACTUATOR: UP",
+		badge: "ARCHITECTURE BRIEFING // V3.0",
+		availabilityStatus: "AVAILABLE FOR ROLES",
+		focusPlan: "SPRING MICROSERVICES & FULL-STACK 2026",
+		engineerPayload: "KIM CHANTHORN",
+		healthLabel: "UPTIME",
+		healthValue: "99.9%",
+		headlineName: "Kim Chanthorn",
+		headlineMiddlePrefix: "builds systems from",
 		headlineCode: "CODE",
 		headlineConnector: "to",
-		headlineScale: "SCALE.",
+		headlineScale: "SCALE",
+		subtitle:
+			"Passionate about architecting Spring Boot microservices, event-driven Kafka & Debezium CDC pipelines, and scalable full-stack web applications.",
 		domains: [
 			{
 				id: "spring-ms",
-				label: "Spring Microservices",
-				detail:
-					"Java 25 and Spring Boot 4 services backed by Spring Authorization Server (OAuth2/OIDC + PKCE), Spring Cloud Gateway, Consul discovery, and HashiCorp Vault.",
+				label: "SPRING",
+				detail: "Hexagonal Java 25, Spring Boot 4 & OAuth2 microservices",
 			},
 			{
 				id: "event-cdc",
-				label: "Event-Driven CDC",
-				detail:
-					"Debezium Change Data Capture and Apache Kafka KRaft pipelines syncing PostgreSQL transactions to Elasticsearch, Oracle, and Lakehouse tables.",
+				label: "KAFKA / CDC",
+				detail: "Zero-data-loss Debezium WAL & Apache Kafka KRaft streams",
 			},
 			{
 				id: "fullstack",
-				label: "Full-Stack Web",
-				detail:
-					"End-to-end delivery pairing Spring WebFlux, gRPC, and Python FastAPI backends with Next.js 16 App Router Turborepo frontends.",
+				label: "FULL-STACK",
+				detail: "Next.js 16 App Router, gRPC & automated cloud CI/CD",
 			},
 		] satisfies HeroDomainPill[],
 	},
@@ -341,74 +350,76 @@ export const PROFILE = {
 
 	orbitalNodes: [
 		{
-			name: "Spring Boot 4",
+			name: "Spring Boot",
 			icon: "springboot",
+			ring: 2,
+			architectureRole: "Java 25 Microservices, Actuator & Cloud Gateway",
+		},
+		{
+			name: "AWS",
+			icon: "aws",
+			ring: 2,
+			architectureRole: "EC2, ECS Fargate & Cloud Production Infrastructure",
+		},
+		{
+			name: "Jenkins",
+			icon: "jenkins",
+			ring: 2,
+			architectureRole: "Automated CI/CD Build & Deployment Pipelines",
+		},
+		{
+			name: "Kafka",
+			icon: "kafka",
+			ring: 2,
+			architectureRole: "KRaft Event Streaming & Debezium CDC Pipelines",
+		},
+		{
+			name: "GitHub",
+			icon: "github",
+			ring: 2,
+			architectureRole: "GitHub Actions Workflows & Monorepo Releases",
+		},
+		{
+			name: "Postgres",
+			icon: "postgresql",
+			ring: 2,
+			architectureRole: "Transactional RDBMS, PostGIS & Logical Replication",
+		},
+		{
+			name: "Nginx",
+			icon: "nginx",
+			ring: 2,
+			architectureRole: "Reverse Proxy, TLS Termination & Edge Routing",
+		},
+		{
+			name: "Next.js",
+			icon: "nextjs",
+			ring: 2,
+			architectureRole: "App Router Frontends & Turborepo BFF Architecture",
+		},
+		{
+			name: "Docker",
+			icon: "docker",
 			ring: 1,
-			architectureRole:
-				"Primary microservice runtime for domain APIs, Actuator health probes, and Spring Cloud Gateway routing.",
+			architectureRole: "Multi-Stage Containerization & Compose",
+		},
+		{
+			name: "Git",
+			icon: "git",
+			ring: 1,
+			architectureRole: "Distributed Version Control & Release Branching",
 		},
 		{
 			name: "Java 25",
 			icon: "java",
 			ring: 1,
-			architectureRole:
-				"Core backend language using virtual threads, records, and sealed types for high-throughput services.",
-		},
-		{
-			name: "Apache Kafka",
-			icon: "kafka",
-			ring: 1,
-			architectureRole:
-				"KRaft event streaming backbone for domain events and Debezium WAL Change Data Capture.",
-		},
-		{
-			name: "PostgreSQL",
-			icon: "postgresql",
-			ring: 1,
-			architectureRole:
-				"Transactional relational store with PostGIS spatial queries, R2DBC drivers, and logical replication.",
-		},
-		{
-			name: "Next.js 16",
-			icon: "nextjs",
-			ring: 2,
-			architectureRole:
-				"App Router frontend layer in Turborepo monorepos paired with OAuth2 BFF session handling.",
-		},
-		{
-			name: "gRPC",
-			icon: "grpc",
-			ring: 2,
-			architectureRole:
-				"Typed binary RPC contracts managed in Buf Schema Registry between Java and Python services.",
+			architectureRole: "Virtual Threads, Records & Hexagonal Domain Core",
 		},
 		{
 			name: "FastAPI",
 			icon: "fastapi",
-			ring: 2,
-			architectureRole:
-				"Python 3.14 analytics and recommendation service registered with HashiCorp Consul.",
-		},
-		{
-			name: "Vault",
-			icon: "vault",
-			ring: 2,
-			architectureRole:
-				"Centralized secret management, dynamic credentials, and OAuth2 key protection.",
-		},
-		{
-			name: "Docker",
-			icon: "docker",
-			ring: 2,
-			architectureRole:
-				"Containerized service deployments behind Traefik and Nginx on AWS EC2 and ECS Fargate.",
-		},
-		{
-			name: "Elasticsearch",
-			icon: "elasticsearch",
-			ring: 2,
-			architectureRole:
-				"Search and read-model projections updated continuously from Kafka and Debezium streams.",
+			ring: 1,
+			architectureRole: "Async Python Microservices & gRPC Endpoints",
 		},
 	] satisfies OrbitalTechNode[],
 
