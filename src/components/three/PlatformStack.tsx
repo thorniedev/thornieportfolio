@@ -77,7 +77,7 @@ export function PlatformStack() {
 										aria-controls="platform-layer-panel"
 										onClick={() => select(layer.id)}
 										onPointerEnter={() => select(layer.id)}
-										className={`relative w-full rounded-card border p-4 text-left transition-colors duration-200 ${
+										className={`card-tab-3d relative w-full rounded-card border p-4 text-left transition-colors duration-200 ${
 											isActive
 												? "border-[var(--accent-primary)]"
 												: "border-[var(--border-card)] bg-[var(--bg-surface)] hover:border-[var(--border-card-hover)]"

@@ -8,11 +8,13 @@ import { cn } from "@/src/lib/utils";
 interface MagicCardProps extends React.HTMLAttributes<HTMLDivElement> {
 	gradientSize?: number;
 	gradientOpacity?: number;
+	innerClassName?: string;
 }
 
 export function MagicCard({
 	children,
 	className,
+	innerClassName,
 	gradientSize = 260,
 	gradientOpacity = 0.18,
 	...props
@@ -43,7 +45,7 @@ export function MagicCard({
 			className={cn("control-card group relative overflow-hidden", className)}
 			{...props}
 		>
-			<div className="relative z-10 h-full">{children}</div>
+			<div className={cn("relative z-10 h-full", innerClassName)}>{children}</div>
 			<div
 				aria-hidden="true"
 				className="pointer-events-none absolute -inset-px rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"

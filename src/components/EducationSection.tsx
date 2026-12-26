@@ -9,6 +9,7 @@ import { Badge } from "@/src/components/ui/badge";
 import { SectionHeader } from "@/src/components/ui/section-header";
 import { type EducationInstitutionNode, PROFILE } from "@/src/data/profile";
 import { DURATION, EASE_OUT } from "@/src/lib/motion";
+import { TiltCard } from "./MotionPrimitives";
 
 type MilestoneFilter = "all" | "active" | "completed";
 
@@ -22,7 +23,7 @@ function EducationCard({ node }: { node: EducationInstitutionNode }) {
 	return (
 		<MagicCard className="p-5 sm:p-7">
 			<div className="flex items-start gap-4">
-				<div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-control bg-white p-1.5">
+				<div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-control bg-white p-1.5 shadow-[0_3px_0_#cbd5e1,0_10px_20px_-6px_rgba(0,0,0,0.45)]">
 					<Image
 						src={node.logoPath}
 						width={56}
@@ -187,11 +188,11 @@ export default function EducationSection() {
 									<motion.li
 										key={node.nodeNumber}
 										layout
-										initial={{ opacity: 0, y: 24 }}
-										whileInView={{ opacity: 1, y: 0 }}
+										initial={{ opacity: 0, y: 24, rotateX: 12, transformPerspective: 900 }}
+										whileInView={{ opacity: 1, y: 0, rotateX: 0, transformPerspective: 900 }}
 										viewport={{ once: true, amount: 0.2 }}
 										exit={{ opacity: 0, scale: 0.98 }}
-										transition={{ duration: 0.5, ease: EASE_OUT }}
+										transition={{ duration: 0.55, ease: EASE_OUT }}
 										className="relative pl-12 lg:grid lg:grid-cols-2 lg:gap-16 lg:pl-0"
 									>
 										<span
@@ -206,7 +207,9 @@ export default function EducationSection() {
 												isLeft ? "lg:col-start-1" : "lg:col-start-2"
 											}
 										>
-											<EducationCard node={node} />
+											<TiltCard max={3.5}>
+												<EducationCard node={node} />
+											</TiltCard>
 										</div>
 									</motion.li>
 								);

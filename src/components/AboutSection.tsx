@@ -22,22 +22,20 @@ const RING_RADII = [56, 98, 136, 172, 202];
 function ToolTile({
 	node,
 	active,
-	size,
 	delay,
 }: {
 	node: OrbitalTechNode;
 	active: boolean;
-	size: "md" | "lg";
 	delay: number;
 }) {
 	return (
 		<span className="tool-tile block">
 			<span
 				data-active={active}
-				className={`tool-tile-face ${size === "lg" ? "h-[52px] w-[52px]" : "h-12 w-12"}`}
+				className="tool-tile-face h-9 w-9 !rounded-xl sm:h-[52px] sm:w-[52px] sm:!rounded-2xl"
 				style={{ "--d": `${delay}s` } as CSSProperties}
 			>
-				<TechIcon icon={node.icon} className="h-6 w-6" />
+				<TechIcon icon={node.icon} className="h-[18px] w-[18px] sm:h-6 sm:w-6" />
 			</span>
 		</span>
 	);
@@ -62,13 +60,13 @@ function OrbitalNodeTile({
 			onMouseEnter={() => onSelect(node)}
 			onFocus={() => onSelect(node)}
 			onClick={() => onSelect(node)}
-			className="group flex flex-col items-center gap-2 focus:outline-none"
+			className="group flex flex-col items-center gap-1 focus:outline-none sm:gap-2"
 		>
 			<span className="transition-transform duration-200 group-hover:scale-110 group-focus-visible:scale-110">
-				<ToolTile node={node} active={active} size="lg" delay={index * -0.45} />
+				<ToolTile node={node} active={active} delay={index * -0.45} />
 			</span>
 			<span
-				className={`whitespace-nowrap rounded-md border bg-[var(--bg-surface)] px-2 py-0.5 text-caption font-medium transition-colors ${
+				className={`whitespace-nowrap rounded-md border bg-[var(--bg-surface)] px-1.5 py-0.5 text-caption font-medium transition-colors sm:px-2 ${
 					active
 						? "border-[var(--border-card-hover)] text-[var(--accent-primary)]"
 						: "border-[var(--border-card)] text-[var(--text-secondary)]"
@@ -90,9 +88,10 @@ function TechInfoRow({
 	held: boolean;
 }) {
 	return (
-		<div
+		<MagicCard
 			aria-live="polite"
-			className="flex w-full items-center justify-between gap-4 rounded-card border border-[var(--border-card)] bg-[var(--bg-surface)] px-4 py-3"
+			className="w-full px-4 py-3"
+			innerClassName="flex items-center justify-between gap-4"
 		>
 			<AnimatePresence mode="wait" initial={false}>
 				<motion.div key={node.name} {...panelSwap} className="min-w-0">
@@ -107,7 +106,7 @@ function TechInfoRow({
 			<span className="shrink-0 text-caption text-[var(--text-muted)]">
 				{held ? "Paused" : `${total} tools`}
 			</span>
-		</div>
+		</MagicCard>
 	);
 }
 
@@ -151,41 +150,7 @@ function OrbitalTechBlock() {
 			<div
 				{...holdHandlers}
 				data-paused={held}
-				className="relative overflow-hidden rounded-card border border-[var(--border-subtle)] bg-[var(--bg-recessed)] p-4 [touch-action:pan-y] md:hidden"
-			>
-				<span className="scan-sweep" aria-hidden="true" />
-				<ul className="relative grid grid-cols-4 gap-x-2 gap-y-5">
-					{nodes.map((node, idx) => {
-						const active = selected.name === node.name;
-						return (
-							<li key={node.name}>
-								<button
-									type="button"
-									aria-pressed={active}
-									onClick={() => setSelected(node)}
-									className="flex w-full flex-col items-center gap-2"
-								>
-									<ToolTile node={node} active={active} size="md" delay={idx * -0.45} />
-									<span
-										className={`w-full truncate text-center text-caption font-medium ${
-											active
-												? "text-[var(--accent-primary)]"
-												: "text-[var(--text-secondary)]"
-										}`}
-									>
-										{node.name}
-									</span>
-								</button>
-							</li>
-						);
-					})}
-				</ul>
-			</div>
-
-			<div
-				{...holdHandlers}
-				data-paused={held}
-				className="relative hidden h-[470px] select-none items-center justify-center overflow-hidden md:flex"
+				className="relative mx-auto flex aspect-square w-full max-w-[380px] select-none items-center justify-center overflow-hidden [touch-action:pan-y] sm:aspect-auto sm:h-[470px] sm:max-w-none"
 			>
 				<div
 					aria-hidden="true"
@@ -193,9 +158,9 @@ function OrbitalTechBlock() {
 						background:
 							"radial-gradient(circle, var(--accent-soft-strong) 0%, transparent 62%)",
 					}}
-					className="pointer-events-none absolute h-80 w-80 rounded-full blur-2xl"
+					className="pointer-events-none absolute h-64 w-64 rounded-full blur-2xl sm:h-80 sm:w-80"
 				/>
-				<div className="relative flex h-[440px] w-[440px] shrink-0 items-center justify-center">
+				<div className="relative flex aspect-square w-[88%] shrink-0 items-center justify-center [container-type:inline-size] sm:h-[440px] sm:w-[440px]">
 					<span aria-hidden="true" className="orbit-radar inset-[4%]" />
 					<span
 						aria-hidden="true"
@@ -234,14 +199,15 @@ function OrbitalTechBlock() {
 						))}
 					</svg>
 
-					<div className="relative z-20 flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--border-card-hover)] bg-[var(--bg-surface)] shadow-[0_0_32px_var(--accent-glow)]">
-						<TriCubeLogo3D className="h-12 w-12" />
+					<div className="relative z-20 flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--border-card-hover)] bg-[var(--bg-surface)] shadow-[0_0_32px_var(--accent-glow)] sm:h-16 sm:w-16 sm:rounded-2xl">
+						<TriCubeLogo3D className="h-9 w-9 sm:h-12 sm:w-12" />
 					</div>
 
 					<OrbitingCircles
 						path={false}
-						iconSize={84}
+						iconSize={64}
 						radius={98}
+						radiusCqw={22.27}
 						duration={32}
 						paused={held}
 					>
@@ -257,8 +223,9 @@ function OrbitalTechBlock() {
 					</OrbitingCircles>
 					<OrbitingCircles
 						path={false}
-						iconSize={88}
+						iconSize={68}
 						radius={172}
+						radiusCqw={39.09}
 						duration={48}
 						reverse
 						paused={held}
@@ -295,7 +262,8 @@ export default function AboutSection() {
 						<SectionHeader
 							index="01"
 							eyebrow="About"
-							title={PROFILE.about.heading}
+							title="About me"
+							description={PROFILE.about.heading}
 						/>
 
 						<RevealGroup className="mt-6 space-y-4">
@@ -367,7 +335,7 @@ export default function AboutSection() {
 						<RevealItem key={pillar.id}>
 							<TiltCard className="h-full" max={7}>
 							<MagicCard className="h-full p-5">
-								<p className="text-caption font-semibold tabular-nums text-[var(--accent-primary)]">
+								<p className="icon-plate-3d inline-flex h-8 w-8 items-center justify-center rounded-lg font-mono text-caption font-bold tabular-nums text-[var(--accent-primary)]">
 									0{index + 1}
 								</p>
 								<h3 className="mt-3 text-body-lg font-bold text-[var(--text-primary)]">

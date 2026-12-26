@@ -3,6 +3,7 @@
 import { useInView, useReducedMotion } from "framer-motion";
 import { Check, RotateCcw } from "lucide-react";
 import { type RefObject, useEffect, useRef, useState } from "react";
+import { MagicCard } from "@/src/components/magicui/magic-card";
 import { PROFILE } from "@/src/data/profile";
 
 const LINES = PROFILE.heroTerminal;
@@ -34,7 +35,11 @@ export function BootTerminal() {
 	const done = cursor.line >= LINES.length;
 
 	return (
-		<div ref={ref} className="control-card flex flex-1 flex-col overflow-hidden">
+		<div ref={ref} className="flex flex-1 flex-col">
+			<MagicCard
+				className="flex flex-1 flex-col overflow-hidden"
+				innerClassName="flex flex-1 flex-col"
+			>
 			<div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3">
 				<div className="flex min-w-0 items-center gap-2">
 					<span className="flex items-center gap-1.5" aria-hidden="true">
@@ -100,6 +105,7 @@ export function BootTerminal() {
 					</p>
 				)}
 			</div>
+			</MagicCard>
 		</div>
 	);
 }

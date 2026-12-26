@@ -3,7 +3,7 @@ import { RevealGroup, RevealItem } from "@/src/components/MotionPrimitives";
 
 interface SectionHeaderProps {
 	index: string;
-	eyebrow: string;
+	eyebrow?: string;
 	title: string;
 	description?: ReactNode;
 	aside?: ReactNode;
@@ -11,31 +11,25 @@ interface SectionHeaderProps {
 
 export function SectionHeader({
 	index,
-	eyebrow,
 	title,
 	description,
 	aside,
 }: SectionHeaderProps) {
 	return (
 		<RevealGroup className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-			<div className="max-w-2xl">
+			<div className="min-w-0 max-w-4xl flex-1">
 				<RevealItem>
-					<p className="text-label font-semibold text-[var(--accent-primary)]">
+					<h2 className="title-3d">
 						<span className="tabular-nums">{index}</span>
-						<span className="mx-2 text-[var(--text-muted)]" aria-hidden="true">
+						<span className="mx-2.5 sm:mx-3" aria-hidden="true">
 							/
 						</span>
-						{eyebrow}
-					</p>
-				</RevealItem>
-				<RevealItem>
-					<h2 className="mt-3 text-h2 font-bold text-[var(--text-primary)]">
-						{title}
+						<span>{title}</span>
 					</h2>
 				</RevealItem>
 				{description && (
 					<RevealItem>
-						<p className="mt-3 text-body text-[var(--text-secondary)] sm:text-body-lg">
+						<p className="mt-4 max-w-2xl text-body text-[var(--text-secondary)] sm:text-body-lg">
 							{description}
 						</p>
 					</RevealItem>

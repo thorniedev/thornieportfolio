@@ -2,11 +2,12 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
+import { MagicCard } from "@/src/components/magicui/magic-card";
 import { Badge } from "@/src/components/ui/badge";
 import { SectionHeader } from "@/src/components/ui/section-header";
 import { PROFILE, type ProficiencyLevel } from "@/src/data/profile";
 import { DURATION, EASE_OUT } from "@/src/lib/motion";
-import { RevealGroup, RevealItem } from "./MotionPrimitives";
+import { RevealGroup, RevealItem, TiltCard } from "./MotionPrimitives";
 import TechIcon from "./TechIcon";
 import { PlatformStack } from "./three/PlatformStack";
 
@@ -65,7 +66,7 @@ export default function TechStackSection() {
 										aria-selected={isSelected}
 										aria-controls="skills-panel"
 										onClick={() => setActiveId(category.id)}
-										className={`relative flex shrink-0 snap-start items-center justify-between gap-3 rounded-control border px-4 text-left transition-colors lg:w-full lg:py-4 ${
+										className={`card-tab-3d relative flex shrink-0 snap-start items-center justify-between gap-3 rounded-control border px-4 text-left transition-colors lg:w-full lg:py-4 ${
 											isSelected
 												? "border-[var(--accent-primary)]"
 												: "border-[var(--border-card)] bg-[var(--bg-surface)] hover:border-[var(--border-card-hover)]"
@@ -102,11 +103,12 @@ export default function TechStackSection() {
 					</RevealItem>
 
 					<RevealItem className="lg:col-span-8">
-						<div
+						<TiltCard max={2.5}>
+						<MagicCard
 							id="skills-panel"
 							role="tabpanel"
 							aria-labelledby={`tab-${active.id}`}
-							className="control-card overflow-hidden"
+							className="overflow-hidden"
 						>
 							<div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3">
 								<div className="flex min-w-0 items-center gap-2">
@@ -147,10 +149,10 @@ export default function TechStackSection() {
 													transition: { duration: DURATION.ui, ease: EASE_OUT },
 												},
 											}}
-											className="bg-[var(--bg-surface)] p-4 transition-colors hover:bg-[var(--bg-elevated)]"
+											className="group/tech bg-[var(--bg-surface)] p-4 transition-colors hover:bg-[var(--bg-elevated)]"
 										>
 											<div className="flex items-start gap-3">
-												<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-[var(--bg-elevated)]">
+												<span className="icon-plate-3d flex h-10 w-10 shrink-0 items-center justify-center rounded-control group-hover/tech:-translate-y-0.5">
 													<TechIcon icon={tech.icon} className="h-5 w-5" />
 												</span>
 												<div className="min-w-0 flex-1">
@@ -187,7 +189,8 @@ export default function TechStackSection() {
 									))}
 								</motion.ul>
 							</AnimatePresence>
-						</div>
+						</MagicCard>
+						</TiltCard>
 					</RevealItem>
 				</RevealGroup>
 			</div>

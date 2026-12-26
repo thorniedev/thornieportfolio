@@ -1,6 +1,7 @@
 "use client";
 
 import { Download, ExternalLink, FileText, X } from "lucide-react";
+import Image from "next/image";
 import {
 	createContext,
 	type ReactNode,
@@ -35,7 +36,7 @@ export function CvModalProvider({ children }: { children: ReactNode }) {
 				open={isOpen}
 				onClose={closeCvModal}
 				labelledBy="cv-preview-title"
-				className="max-w-5xl p-4 sm:p-6"
+				className="max-w-4xl p-4 sm:p-6"
 			>
 				<div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
 					<div className="flex min-w-0 items-center gap-3">
@@ -44,7 +45,7 @@ export function CvModalProvider({ children }: { children: ReactNode }) {
 						</span>
 						<div className="min-w-0">
 							<p className="text-caption font-medium text-[var(--text-muted)]">
-								Resume · PDF
+								CV / Resume · PDF
 							</p>
 							<h2
 								id="cv-preview-title"
@@ -56,9 +57,13 @@ export function CvModalProvider({ children }: { children: ReactNode }) {
 					</div>
 
 					<div className="flex shrink-0 items-center gap-2">
-						<ButtonLink href={PROFILE.cvPath} download size="sm">
+						<ButtonLink
+							href={PROFILE.cvPath}
+							download="Kim-Chanthorn-Resume.pdf"
+							size="sm"
+						>
 							<Download className="h-4 w-4" />
-							<span className="hidden xs:inline">Download</span>
+							<span>Download PDF</span>
 						</ButtonLink>
 						<ButtonLink
 							href={PROFILE.cvPath}
@@ -66,11 +71,11 @@ export function CvModalProvider({ children }: { children: ReactNode }) {
 							rel="noopener noreferrer"
 							variant="secondary"
 							size="sm"
-							aria-label="Open resume in a new tab"
+							aria-label="Open CV PDF in a new tab"
 							className="hidden sm:inline-flex"
 						>
 							<ExternalLink className="h-4 w-4" />
-							Open in tab
+							Open PDF
 						</ButtonLink>
 						<Button
 							variant="ghost"
@@ -84,11 +89,13 @@ export function CvModalProvider({ children }: { children: ReactNode }) {
 					</div>
 				</div>
 
-				<div className="mt-4 min-h-0 flex-1 overflow-hidden rounded-control border border-[var(--border-subtle)] bg-[var(--bg-recessed)]">
-					<iframe
-						src={`${PROFILE.cvPath}#view=FitH`}
-						title={`${PROFILE.fullName} resume`}
-						className="h-[70vh] w-full"
+				<div className="mt-4 min-h-0 flex-1 overflow-y-auto rounded-control border border-[var(--border-subtle)] bg-[var(--bg-recessed)] p-3 sm:p-6">
+					<Image
+						src="/resume/Kim-Chanthorn-Resume-preview.png"
+						width={1588}
+						height={2246}
+						alt={`${PROFILE.fullName} CV / Resume`}
+						className="mx-auto h-auto w-full max-w-[680px] rounded-sm bg-white shadow-2xl"
 					/>
 				</div>
 			</Modal>

@@ -9,7 +9,7 @@ import {
 	useTransform,
 	type Variants,
 } from "framer-motion";
-import { type MouseEvent, type ReactNode, useRef } from "react";
+import { type PointerEvent, type ReactNode, useRef } from "react";
 import { DURATION, EASE_OUT } from "@/src/lib/motion";
 
 const ITEM_VARIANTS: Variants = {
@@ -120,9 +120,18 @@ export function TiltCard({ children, className, max = 5 }: TiltCardProps) {
 	const rotateX = useTransform(springY, [0, 1], [max, -max]);
 	const rotateY = useTransform(springX, [0, 1], [-max, max]);
 
-	const handleMove = (event: MouseEvent<HTMLDivElement>) => {
-		if (reduceMotion || !ref.current) return;
+	const handleMove = (event: PointerEvent<HTMLDivElement>) => {
+		if (reduceMotion || event.pointerType === "touch" || !ref.current) return;
+		const active = document.activeElement;
+		if (
+			active &&
+			ref.current.contains(active) &&
+			(active.tagName === "INPUT" || active.tagName === "TEXTAREA")
+		) {
+			return;
+		}
 		const rect = ref.current.getBoundingClientRect();
+		if (!rect.width || !rect.height) return;
 		x.set((event.clientX - rect.left) / rect.width);
 		y.set((event.clientY - rect.top) / rect.height);
 	};
@@ -136,10 +145,12 @@ export function TiltCard({ children, className, max = 5 }: TiltCardProps) {
 		<div className={className} style={{ perspective: "1400px" }}>
 			<motion.div
 				ref={ref}
-				onMouseMove={handleMove}
-				onMouseLeave={handleLeave}
+				onPointerMove={handleMove}
+				onPointerLeave={handleLeave}
+				whileHover={reduceMotion ? undefined : { y: -3 }}
+				transition={{ duration: 0.22, ease: EASE_OUT }}
 				style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-				className="h-full will-change-transform"
+				className="flex h-full flex-col will-change-transform"
 			>
 				{children}
 			</motion.div>

@@ -9,6 +9,7 @@ export interface OrbitingCirclesProps
 	duration?: number;
 	delay?: number;
 	radius?: number;
+	radiusCqw?: number;
 	path?: boolean;
 	iconSize?: number;
 	speed?: number;
@@ -21,6 +22,7 @@ export function OrbitingCircles({
 	reverse,
 	duration = 20,
 	radius = 160,
+	radiusCqw,
 	path = true,
 	iconSize = 40,
 	speed = 1,
@@ -57,6 +59,8 @@ export function OrbitingCircles({
 							{
 								"--duration": calculatedDuration,
 								"--radius": radius,
+								"--orbit-r":
+									radiusCqw !== undefined ? `${radiusCqw}cqw` : `${radius}px`,
 								"--angle": angle,
 								"--icon-size": `${iconSize}px`,
 							} as React.CSSProperties

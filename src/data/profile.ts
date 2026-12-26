@@ -245,7 +245,7 @@ export const PROFILE = {
 	github: "https://github.com/thorniedev",
 	linkedin: "https://www.linkedin.com/in/kim-chanthorn",
 	telegram: "https://t.me/Thornkim_21",
-	cvPath: "/resume/Resume.pdf",
+	cvPath: "/resume/Kim-Chanthorn-Resume.pdf",
 	avatarPath: "/logo.jpg",
 
 	seoDescription:
@@ -384,6 +384,15 @@ export const PROFILE = {
 
 	heroBanner: {
 		availability: "Available for software engineering roles",
+		firstName: "Kim",
+		lastName: "Chanthorn",
+		animatedRoles: [
+			"Microservices Engineer",
+			"Full-Stack Developer",
+			"Spring Boot & Java 25 Engineer",
+			"Event-Driven Kafka & CDC",
+			"Distributed Systems & DevOps",
+		],
 		headlineName: "Kim Chanthorn",
 		headlineLead: "builds resilient systems from",
 		headlineCode: "code",

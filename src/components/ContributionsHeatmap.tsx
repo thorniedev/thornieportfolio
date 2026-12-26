@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { MagicCard } from "@/src/components/magicui/magic-card";
 import { PROFILE } from "@/src/data/profile";
 
 type Level = 0 | 1 | 2 | 3 | 4;
@@ -63,7 +64,10 @@ export default function ContributionsHeatmap() {
 	const mobileCutoff = weeks.length - MOBILE_WEEKS;
 
 	return (
-		<div className="control-card flex h-full flex-col p-5 sm:p-6">
+		<MagicCard
+			className="h-full p-5 sm:p-6"
+			innerClassName="flex h-full flex-col"
+		>
 			<div className="flex flex-wrap items-start justify-between gap-3">
 				<div>
 					<h3 className="text-label font-semibold text-[var(--text-primary)]">
@@ -134,6 +138,6 @@ export default function ContributionsHeatmap() {
 				</span>{" "}
 				· {LEVEL_LABELS[selected.level]}
 			</p>
-		</div>
+		</MagicCard>
 	);
 }

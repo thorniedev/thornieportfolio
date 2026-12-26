@@ -9,16 +9,19 @@ import Navbar from "@/src/components/Navbar";
 import ProjectsSection from "@/src/components/ProjectsSection";
 import ScrollProgressCore from "@/src/components/ScrollProgressCore";
 import TechStackSection from "@/src/components/TechStackSection";
+import AmbientTechBackground from "@/src/components/three/AmbientTechBackground";
 
 export default function Home() {
 	return (
 		<div
 			id="page-root"
-			className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)]"
+			className="relative min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)]"
 		>
+			<AmbientTechBackground />
+
 			<Navbar />
 
-			<main id="main-content">
+			<main id="main-content" className="relative z-10">
 				<HeroDashboard />
 				<AboutSection />
 				<EducationSection />
@@ -29,7 +32,9 @@ export default function Home() {
 				<ContactSection />
 			</main>
 
-			<Footer />
+			<div className="relative z-10">
+				<Footer />
+			</div>
 
 			<ScrollProgressCore />
 		</div>

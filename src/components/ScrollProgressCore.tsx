@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { PROFILE } from "@/src/data/profile";
 import { DURATION, EASE_OUT } from "@/src/lib/motion";
 
-const RING_RADIUS = 20.5;
+const RING_RADIUS = 21.5;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 export default function ScrollProgressCore() {
@@ -69,71 +69,74 @@ export default function ScrollProgressCore() {
 				>
 					<span
 						aria-hidden="true"
-						className="hidden min-w-[84px] rounded-full border border-[var(--border-card)] bg-[var(--bg-surface)] px-3 py-1 text-center font-mono text-caption font-semibold tabular-nums text-[var(--accent-primary)] shadow-lg md:block"
+						className="hidden min-w-[88px] items-center justify-center gap-1 rounded-full border border-[var(--border-card)] bg-[var(--bg-surface)] px-3 py-1 font-mono text-caption font-semibold tabular-nums text-[var(--accent-primary)] shadow-lg sm:inline-flex"
 					>
-						{hovered ? "Launch" : `ALT ${percent}%`}
+						{hovered ? (
+							<>
+								<ArrowUp className="h-3 w-3" />
+								Launch
+							</>
+						) : (
+							`ALT ${percent}%`
+						)}
 					</span>
 
 					<button
 						type="button"
 						onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+						onFocus={() => setHovered(true)}
+						onBlur={() => setHovered(false)}
 						aria-label={`Back to top, ${percent}% scrolled`}
-						className="group flex flex-col items-center"
+						className="group relative flex h-12 w-12 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)] md:h-14 md:w-14"
 					>
-						<span className="relative hidden flex-col items-center py-1 md:flex">
-							<span
-								aria-hidden="true"
-								style={{ backgroundColor: "var(--accent-glow)" }}
-								className="pointer-events-none absolute top-1 h-12 w-12 rounded-full opacity-80 blur-xl transition-opacity group-hover:opacity-100"
+						<span
+							aria-hidden="true"
+							style={{ backgroundColor: "var(--accent-glow)" }}
+							className="pointer-events-none absolute -inset-1 rounded-full opacity-0 blur-lg transition-opacity duration-300 group-hover:opacity-90 group-focus-visible:opacity-90"
+						/>
+						<svg
+							viewBox="0 0 56 56"
+							aria-hidden="true"
+							className="pointer-events-none absolute inset-0 h-full w-full"
+						>
+							<circle
+								cx="28"
+								cy="28"
+								r="26.5"
+								fill="var(--bg-surface)"
+								fillOpacity="0.96"
+								stroke="var(--border-card)"
+								strokeWidth="1.2"
 							/>
-							<Image
-								src={PROFILE.brandLogoPath}
-								width={40}
-								height={40}
-								alt=""
-								className="relative h-10 w-10 object-contain brightness-125 transition-transform duration-300 group-hover:-translate-y-1"
+							<circle
+								cx="28"
+								cy="28"
+								r={RING_RADIUS}
+								fill="none"
+								stroke="var(--border-subtle)"
+								strokeWidth="2.5"
 							/>
-						</span>
-
-						<span className="relative flex h-11 w-11 items-center justify-center md:h-14 md:w-14">
-							<svg
-								viewBox="0 0 56 56"
-								aria-hidden="true"
-								className="pointer-events-none absolute inset-0 h-full w-full"
-							>
-								<circle
-									cx="28"
-									cy="28"
-									r="26.5"
-									fill="var(--bg-surface)"
-									fillOpacity="0.95"
-									stroke="var(--border-card)"
-									strokeWidth="1.2"
-								/>
-								<circle
-									cx="28"
-									cy="28"
-									r={RING_RADIUS}
-									fill="none"
-									stroke="var(--border-subtle)"
-									strokeWidth="2.5"
-								/>
-								<circle
-									cx="28"
-									cy="28"
-									r={RING_RADIUS}
-									fill="none"
-									stroke="var(--accent-primary)"
-									strokeWidth="2.75"
-									strokeLinecap="round"
-									strokeDasharray={RING_CIRCUMFERENCE}
-									strokeDashoffset={dashOffset}
-									transform="rotate(-90 28 28)"
-									className="transition-[stroke-dashoffset] duration-150 ease-out"
-								/>
-							</svg>
-							<ArrowUp className="relative h-4 w-4 text-[var(--accent-primary)] transition-transform duration-200 group-hover:-translate-y-0.5 md:h-5 md:w-5" />
-						</span>
+							<circle
+								cx="28"
+								cy="28"
+								r={RING_RADIUS}
+								fill="none"
+								stroke="var(--accent-primary)"
+								strokeWidth="2.75"
+								strokeLinecap="round"
+								strokeDasharray={RING_CIRCUMFERENCE}
+								strokeDashoffset={dashOffset}
+								transform="rotate(-90 28 28)"
+								className="transition-[stroke-dashoffset] duration-150 ease-out"
+							/>
+						</svg>
+						<Image
+							src={PROFILE.brandLogoPath}
+							width={28}
+							height={28}
+							alt=""
+							className="relative h-6 w-6 object-contain brightness-125 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-110 md:h-7 md:w-7"
+						/>
 					</button>
 				</motion.div>
 			)}

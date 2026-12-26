@@ -6,7 +6,7 @@ import { ButtonLink } from "@/src/components/ui/button";
 import { SectionHeader } from "@/src/components/ui/section-header";
 import { PROFILE } from "@/src/data/profile";
 import ContributionsHeatmap from "./ContributionsHeatmap";
-import { RevealGroup, RevealItem } from "./MotionPrimitives";
+import { RevealGroup, RevealItem, TiltCard } from "./MotionPrimitives";
 
 const LANGUAGE_DOTS: Record<string, string> = {
 	Java: "#F89820",
@@ -54,28 +54,33 @@ export default function ContributionsSection() {
 
 				<RevealGroup className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
 					<RevealItem className="lg:col-span-4">
-						<MagicCard className="h-full p-5 sm:p-6">
-							<dl className="grid grid-cols-3 gap-4 lg:grid-cols-1 lg:gap-6">
-								{stats.map((stat) => (
-									<div key={stat.label}>
-										<dt className="text-caption text-[var(--text-muted)]">
-											{stat.label}
-										</dt>
-										<dd className="mt-1 text-h3 font-bold tabular-nums text-[var(--text-primary)] lg:text-h2">
-											<NumberTicker value={stat.value} />
-										</dd>
-									</div>
-								))}
-							</dl>
-						</MagicCard>
+						<TiltCard className="h-full" max={3.5}>
+							<MagicCard className="h-full p-5 sm:p-6">
+								<dl className="grid grid-cols-3 gap-4 lg:grid-cols-1 lg:gap-6">
+									{stats.map((stat) => (
+										<div key={stat.label}>
+											<dt className="text-caption text-[var(--text-muted)]">
+												{stat.label}
+											</dt>
+											<dd className="mt-1 text-h3 font-bold tabular-nums text-[var(--text-primary)] lg:text-h2">
+												<NumberTicker value={stat.value} />
+											</dd>
+										</div>
+									))}
+								</dl>
+							</MagicCard>
+						</TiltCard>
 					</RevealItem>
 
 					<RevealItem className="lg:col-span-8">
-						<ContributionsHeatmap />
+						<TiltCard className="h-full" max={3}>
+							<ContributionsHeatmap />
+						</TiltCard>
 					</RevealItem>
 
 					<RevealItem className="lg:col-span-5">
-						<MagicCard className="h-full p-5 sm:p-6">
+						<TiltCard className="h-full" max={3.5}>
+							<MagicCard className="h-full p-5 sm:p-6">
 							<div className="flex items-start justify-between gap-3">
 								<div className="min-w-0">
 									<h3 className="text-label font-semibold text-[var(--text-primary)]">
@@ -115,11 +120,13 @@ export default function ContributionsSection() {
 									</li>
 								))}
 							</ul>
-						</MagicCard>
+							</MagicCard>
+						</TiltCard>
 					</RevealItem>
 
 					<RevealItem className="lg:col-span-7">
-						<MagicCard className="h-full p-5 sm:p-6">
+						<TiltCard className="h-full" max={3}>
+							<MagicCard className="h-full p-5 sm:p-6">
 							<div className="flex items-center justify-between">
 								<h3 className="text-label font-semibold text-[var(--text-primary)]">
 									Active repositories
@@ -166,7 +173,8 @@ export default function ContributionsSection() {
 									</li>
 								))}
 							</ul>
-						</MagicCard>
+							</MagicCard>
+						</TiltCard>
 					</RevealItem>
 				</RevealGroup>
 			</div>

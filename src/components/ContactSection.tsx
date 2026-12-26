@@ -10,7 +10,7 @@ import { Button } from "@/src/components/ui/button";
 import { SectionHeader } from "@/src/components/ui/section-header";
 import { PROFILE, type SocialLink } from "@/src/data/profile";
 import { DURATION, EASE_OUT } from "@/src/lib/motion";
-import { RevealGroup, RevealItem } from "./MotionPrimitives";
+import { RevealGroup, RevealItem, TiltCard } from "./MotionPrimitives";
 
 const WEB3FORMS_ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
 const EMAILJS_SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
@@ -158,47 +158,56 @@ export default function ContactSection() {
 							const isExternal = social.href.startsWith("http");
 							return (
 								<RevealItem key={social.id}>
-									<a
-										href={social.href}
-										target={isExternal ? "_blank" : undefined}
-										rel={isExternal ? "noopener noreferrer" : undefined}
-										className="group flex h-full items-center gap-3 rounded-card border border-[var(--border-card)] bg-[var(--bg-surface)] p-4 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[var(--border-card-hover)]"
-									>
-										<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-[var(--accent-soft)] text-[var(--accent-primary)]">
-											{SOCIAL_ICONS[social.id]}
-										</span>
-										<span className="min-w-0">
-											<span className="block text-caption text-[var(--text-muted)]">
-												{social.label}
-											</span>
-											<span className="block truncate text-label font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-primary)]">
-												{social.handle}
-											</span>
-										</span>
-									</a>
+									<TiltCard className="h-full" max={5}>
+										<MagicCard className="h-full p-4">
+											<a
+												href={social.href}
+												target={isExternal ? "_blank" : undefined}
+												rel={isExternal ? "noopener noreferrer" : undefined}
+												className="group flex h-full items-center gap-3"
+											>
+												<span className="icon-plate-3d flex h-10 w-10 shrink-0 items-center justify-center rounded-control text-[var(--accent-primary)] group-hover:-translate-y-0.5">
+													{SOCIAL_ICONS[social.id]}
+												</span>
+												<span className="min-w-0">
+													<span className="block text-caption text-[var(--text-muted)]">
+														{social.label}
+													</span>
+													<span className="block truncate text-label font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-primary)]">
+														{social.handle}
+													</span>
+												</span>
+											</a>
+										</MagicCard>
+									</TiltCard>
 								</RevealItem>
 							);
 						})}
 						<RevealItem className="col-span-2 lg:col-span-1">
-							<div className="flex items-center gap-3 rounded-card border border-[var(--border-card)] bg-[var(--bg-surface)] p-4">
-								<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-[var(--accent-soft)] text-[var(--accent-primary)]">
-									<MapPin className="h-5 w-5" />
-								</span>
-								<span>
-									<span className="block text-caption text-[var(--text-muted)]">
-										Location
-									</span>
-									<span className="block text-label font-semibold text-[var(--text-primary)]">
-										{PROFILE.location} · ICT (UTC+7)
-									</span>
-								</span>
-							</div>
+							<TiltCard max={5}>
+								<MagicCard className="p-4">
+									<div className="flex items-center gap-3">
+										<span className="icon-plate-3d flex h-10 w-10 shrink-0 items-center justify-center rounded-control text-[var(--accent-primary)]">
+											<MapPin className="h-5 w-5" />
+										</span>
+										<span>
+											<span className="block text-caption text-[var(--text-muted)]">
+												Location
+											</span>
+											<span className="block text-label font-semibold text-[var(--text-primary)]">
+												{PROFILE.location} · ICT (UTC+7)
+											</span>
+										</span>
+									</div>
+								</MagicCard>
+							</TiltCard>
 						</RevealItem>
 					</RevealGroup>
 
 					<RevealGroup className="lg:col-span-7">
 						<RevealItem>
-							<MagicCard className="p-5 sm:p-7">
+							<TiltCard max={2}>
+								<MagicCard className="p-5 sm:p-7">
 								<h3 className="text-h3 font-bold text-[var(--text-primary)]">
 									Send a message
 								</h3>
@@ -308,7 +317,8 @@ export default function ContactSection() {
 										{submitting ? "Sending…" : "Send message"}
 									</Button>
 								</form>
-							</MagicCard>
+								</MagicCard>
+							</TiltCard>
 						</RevealItem>
 					</RevealGroup>
 				</div>
