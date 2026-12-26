@@ -1,6 +1,6 @@
 "use client";
 
-import { useMotionTemplate, useMotionValue, motion } from "framer-motion";
+import { motion, useMotionTemplate, useMotionValue } from "framer-motion";
 import type React from "react";
 import { useCallback } from "react";
 import { cn } from "@/src/lib/utils";
@@ -13,8 +13,8 @@ interface MagicCardProps extends React.HTMLAttributes<HTMLDivElement> {
 export function MagicCard({
 	children,
 	className,
-	gradientSize = 240,
-	gradientOpacity = 0.14,
+	gradientSize = 260,
+	gradientOpacity = 0.18,
 	...props
 }: MagicCardProps) {
 	const mouseX = useMotionValue(-gradientSize);
@@ -40,21 +40,19 @@ export function MagicCard({
 		<div
 			onMouseMove={handleMouseMove}
 			onMouseLeave={handleMouseLeave}
-			className={cn(
-				"control-card group relative overflow-hidden",
-				className,
-			)}
+			className={cn("control-card group relative overflow-hidden", className)}
 			{...props}
 		>
 			<div className="relative z-10 h-full">{children}</div>
-			<motion.div
+			<div
 				aria-hidden="true"
 				className="pointer-events-none absolute -inset-px rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-				style={{
-					background: spotlight,
-					opacity: gradientOpacity,
-				}}
-			/>
+			>
+				<motion.div
+					className="absolute inset-0 rounded-[inherit]"
+					style={{ background: spotlight, opacity: gradientOpacity }}
+				/>
+			</div>
 		</div>
 	);
 }

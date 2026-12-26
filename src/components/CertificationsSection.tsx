@@ -1,33 +1,18 @@
 "use client";
 
-import { Eye, X } from "lucide-react";
+import { Maximize2, X } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { MagicCard } from "@/src/components/magicui/magic-card";
+import { Badge } from "@/src/components/ui/badge";
+import { Button } from "@/src/components/ui/button";
+import { Modal } from "@/src/components/ui/modal";
+import { SectionHeader } from "@/src/components/ui/section-header";
 import { type CertificationItem, PROFILE } from "@/src/data/profile";
-import { MotionReveal } from "./MotionPrimitives";
+import { RevealGroup, RevealItem, TiltCard } from "./MotionPrimitives";
 
 export default function CertificationsSection() {
-	const [inspectedCert, setInspectedCert] = useState<CertificationItem | null>(
-		null,
-	);
-
-	useEffect(() => {
-		if (!inspectedCert) return;
-		const prevOverflow = document.body.style.overflow;
-		document.body.style.overflow = "hidden";
-
-		const handleKeyDown = (event: KeyboardEvent) => {
-			if (event.key === "Escape") {
-				setInspectedCert(null);
-			}
-		};
-		window.addEventListener("keydown", handleKeyDown);
-		return () => {
-			document.body.style.overflow = prevOverflow;
-			window.removeEventListener("keydown", handleKeyDown);
-		};
-	}, [inspectedCert]);
+	const [inspected, setInspected] = useState<CertificationItem | null>(null);
 
 	return (
 		<section
@@ -35,176 +20,131 @@ export default function CertificationsSection() {
 			className="border-b border-[var(--border-card)] py-20 sm:py-24"
 		>
 			<div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-				<MotionReveal>
-					<div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-						<div>
-							<p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent-primary)]">
-								04 — VERIFIED CREDENTIALS
-							</p>
-							<h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-								Certifications &amp; Programs
-							</h2>
-						</div>
-						<p className="max-w-md text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-							Software engineering credentials supported by MPTC, CBRD Fund, and
-							ISTAD Cambodia.
-						</p>
-					</div>
+				<SectionHeader
+					index="04"
+					eyebrow="Credentials"
+					title="Certifications & programs"
+					description="Software engineering credentials supported by MPTC, the CBRD Fund, and ISTAD Cambodia."
+				/>
 
-					<div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-						{PROFILE.certifications.map((cert) => {
-							const isVerified = cert.status === "VERIFIED";
-							return (
-								<MagicCard key={cert.id} className="p-6">
-									<article className="flex h-full flex-col justify-between">
-										<div>
-											<div className="flex flex-wrap items-center justify-between gap-2">
-												<span
-													className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-semibold ${
-														isVerified
-															? "border-[var(--status-up-border)] bg-[var(--status-up-soft)] text-[var(--status-up)]"
-															: "border-[var(--border-card)] bg-[var(--accent-soft)] text-[var(--accent-primary)]"
-													}`}
-												>
-													<span
-														className="h-1.5 w-1.5 rounded-full bg-current"
-														aria-hidden="true"
-													/>
-													<span>{cert.status}</span>
+				<RevealGroup className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+					{PROFILE.certifications.map((cert) => {
+						const isVerified = cert.status === "VERIFIED";
+						return (
+							<RevealItem key={cert.id}>
+								<TiltCard className="h-full" max={4}>
+								<MagicCard className="h-full p-5 sm:p-6">
+									<article className="flex h-full flex-col">
+										<button
+											type="button"
+											onClick={() => setInspected(cert)}
+											aria-label={`Inspect ${cert.title} certificate`}
+											className="group/cert relative block aspect-[10/7] w-full overflow-hidden rounded-control border border-[var(--border-subtle)] bg-[var(--bg-recessed)]"
+										>
+											<Image
+												src={cert.imagePath}
+												width={1200}
+												height={840}
+												alt=""
+												className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/cert:scale-[1.03]"
+											/>
+											<span className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-200 group-hover/cert:opacity-100 group-focus-visible/cert:opacity-100">
+												<span className="inline-flex items-center gap-2 rounded-full bg-[var(--bg-surface)] px-4 py-2 text-label font-semibold text-[var(--text-primary)] shadow-lg">
+													<Maximize2 className="h-4 w-4 text-[var(--accent-primary)]" />
+													Inspect certificate
 												</span>
+											</span>
+										</button>
 
-												<span className="font-mono text-xs text-[var(--text-muted)]">
-													{cert.code}
-												</span>
-											</div>
-
-											<div className="group relative mt-4 aspect-[10/7] w-full overflow-hidden rounded-xl border border-[var(--border-card)] bg-[var(--bg-recessed)]">
-												<Image
-													src={cert.imagePath}
-													width={1200}
-													height={840}
-													alt={`${cert.title} certificate preview`}
-													className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-												/>
-												<div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-200 group-hover:opacity-100 focus-within:opacity-100">
-													<button
-														type="button"
-														onClick={() => setInspectedCert(cert)}
-														className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-semibold text-[var(--accent-on-primary)] shadow-lg"
-													>
-														<Eye className="h-4 w-4" />
-														<span>Inspect Certificate</span>
-													</button>
-												</div>
-											</div>
-
-											<div className="mt-4 flex items-center justify-between text-xs font-medium text-[var(--accent-primary)]">
-												<span className="font-mono">{cert.date}</span>
-												<button
-													type="button"
-													onClick={() => setInspectedCert(cert)}
-													className="inline-flex items-center gap-1.5 hover:underline"
-												>
-													<Eye className="h-3.5 w-3.5" />
-													<span>Inspect Certificate</span>
-												</button>
-											</div>
-
-											<h3 className="mt-2 text-xl font-bold tracking-tight text-[var(--text-primary)]">
-												{cert.title}
-											</h3>
-											<p className="mt-1 text-sm font-medium text-[var(--text-muted)]">
-												{cert.issuer}
-											</p>
-											<p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15px]">
-												{cert.description}
-											</p>
+										<div className="mt-5 flex flex-wrap items-center justify-between gap-2">
+											<Badge tone={isVerified ? "success" : "accent"} dot>
+												{isVerified ? "Verified" : "In progress"}
+											</Badge>
+											<span className="text-caption text-[var(--text-muted)]">
+												{cert.date}
+											</span>
 										</div>
 
-										<div className="mt-5 border-t border-[var(--border-subtle)] pt-4">
-											<div className="flex flex-wrap gap-2">
-												{cert.skills.map((skill) => (
-													<span
-														key={skill}
-														className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)]"
-													>
-														{skill}
-													</span>
-												))}
-											</div>
+										<h3 className="mt-3 text-h3 font-bold text-[var(--text-primary)]">
+											{cert.title}
+										</h3>
+										<p className="mt-1 text-label text-[var(--text-muted)]">
+											{cert.issuer}
+										</p>
+										<p className="mt-3 mb-5 text-body text-[var(--text-secondary)]">
+											{cert.description}
+										</p>
+
+										<div className="mt-auto flex flex-wrap gap-2 border-t border-[var(--border-subtle)] pt-4">
+											{cert.skills.map((skill) => (
+												<Badge key={skill}>{skill}</Badge>
+											))}
 										</div>
 									</article>
 								</MagicCard>
-							);
-						})}
-					</div>
-				</MotionReveal>
+								</TiltCard>
+							</RevealItem>
+						);
+					})}
+				</RevealGroup>
 			</div>
 
-			{inspectedCert && (
-				<div
-					role="dialog"
-					aria-modal="true"
-					aria-labelledby="cert-modal-title"
-					onClick={() => setInspectedCert(null)}
-					className="fixed inset-0 z-[90] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
-				>
-					<div
-						onClick={(event) => event.stopPropagation()}
-						className="control-card max-h-[92vh] w-full max-w-4xl overflow-y-auto p-5 sm:p-6"
-					>
-						<div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3.5">
-							<div>
-								<p className="font-mono text-xs font-semibold text-[var(--accent-primary)]">
-									{inspectedCert.code} • {inspectedCert.date}
+			<Modal
+				open={inspected !== null}
+				onClose={() => setInspected(null)}
+				labelledBy="cert-modal-title"
+				className="max-w-4xl p-4 sm:p-6"
+			>
+				{inspected && (
+					<div className="flex min-h-0 flex-col overflow-y-auto">
+						<div className="flex items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+							<div className="min-w-0">
+								<p className="font-mono text-caption text-[var(--text-muted)]">
+									{inspected.code}
 								</p>
-								<h3
+								<h2
 									id="cert-modal-title"
-									className="mt-0.5 text-lg font-bold text-[var(--text-primary)] sm:text-xl"
+									className="mt-1 text-h3 font-bold text-[var(--text-primary)]"
 								>
-									{inspectedCert.title}
-								</h3>
+									{inspected.title}
+								</h2>
 							</div>
-
-							<button
-								type="button"
-								aria-label="Close certificate preview modal"
-								onClick={() => setInspectedCert(null)}
-								className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-card)] bg-[var(--bg-elevated)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-card-hover)]"
+							<Button
+								variant="ghost"
+								size="icon"
+								onClick={() => setInspected(null)}
+								aria-label="Close certificate preview"
+								data-autofocus
 							>
-								<span>ESC</span>
-								<X className="h-4 w-4" />
-							</button>
+								<X className="h-5 w-5" />
+							</Button>
 						</div>
 
-						<div className="mt-4 overflow-hidden rounded-xl border border-[var(--border-card)] bg-[var(--bg-recessed)]">
+						<div className="mt-4 overflow-hidden rounded-control border border-[var(--border-subtle)] bg-[var(--bg-recessed)]">
 							<Image
-								src={inspectedCert.imagePath}
+								src={inspected.imagePath}
 								width={1200}
 								height={840}
-								alt={`${inspectedCert.title} certificate`}
+								alt={`${inspected.title} certificate`}
 								className="h-auto w-full object-contain"
 							/>
 						</div>
 
 						<div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-							<p className="text-xs text-[var(--text-muted)]">
-								Issuer: {inspectedCert.issuer}
+							<p className="text-label text-[var(--text-secondary)]">
+								{inspected.issuer} · {inspected.date}
 							</p>
-							<div className="flex flex-wrap gap-1.5">
-								{inspectedCert.skills.map((skill) => (
-									<span
-										key={skill}
-										className="rounded-lg border border-[var(--border-card)] bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-medium text-[var(--accent-primary)]"
-									>
+							<div className="flex flex-wrap gap-2">
+								{inspected.skills.map((skill) => (
+									<Badge key={skill} tone="accent">
 										{skill}
-									</span>
+									</Badge>
 								))}
 							</div>
 						</div>
 					</div>
-				</div>
-			)}
+				)}
+			</Modal>
 		</section>
 	);
 }

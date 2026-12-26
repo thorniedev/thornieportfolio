@@ -1,15 +1,19 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import { FileText, Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
 	AnimatedThemeToggler,
 	SpringThemeSelector,
 } from "@/src/components/magicui/animated-theme-toggler";
+import { Button, ButtonLink } from "@/src/components/ui/button";
+import { useFocusTrap } from "@/src/components/ui/modal";
 import { useCvModal } from "@/src/context/CvModalContext";
 import { PROFILE } from "@/src/data/profile";
+import { DURATION, EASE_OUT } from "@/src/lib/motion";
 
 const NAV_ITEMS = [
 	{ id: "about", label: "About" },
@@ -23,24 +27,42 @@ const NAV_ITEMS = [
 export default function Navbar() {
 	const { openCvModal } = useCvModal();
 	const [mobileOpen, setMobileOpen] = useState(false);
+	const menuRef = useRef<HTMLDivElement>(null);
+	const closeMenu = useCallback(() => setMobileOpen(false), []);
+
+	useFocusTrap(menuRef, mobileOpen, closeMenu);
+
+	useEffect(() => {
+		if (!mobileOpen) return;
+		const prevOverflow = document.body.style.overflow;
+		document.body.style.overflow = "hidden";
+		const onResize = () => {
+			if (window.innerWidth >= 768) setMobileOpen(false);
+		};
+		window.addEventListener("resize", onResize);
+		return () => {
+			document.body.style.overflow = prevOverflow;
+			window.removeEventListener("resize", onResize);
+		};
+	}, [mobileOpen]);
 
 	return (
 		<header className="sticky top-0 z-50 w-full border-b border-[var(--border-card)] bg-[var(--bg-glass)] backdrop-blur-xl">
 			<nav
-				aria-label="Primary navigation"
+				aria-label="Primary"
 				className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8"
 			>
 				<Link
 					href="/"
-					onClick={() => setMobileOpen(false)}
-					className="group flex items-center gap-2.5 shrink-0"
+					onClick={closeMenu}
+					className="group flex shrink-0 items-center gap-2.5"
 				>
-					<span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-card)] bg-[var(--bg-surface)] p-1.5 transition-transform duration-200 group-hover:scale-105">
+					<span className="flex h-9 w-9 items-center justify-center rounded-control border border-[var(--border-card)] bg-[var(--bg-surface)] p-1.5 transition-transform duration-200 group-hover:scale-105">
 						<Image
 							src={PROFILE.brandLogoPath}
 							width={28}
 							height={28}
-							alt={`${PROFILE.brandPrimary} microservices logo`}
+							alt=""
 							className="h-6 w-6 object-contain brightness-125"
 						/>
 					</span>
@@ -52,12 +74,12 @@ export default function Navbar() {
 					</span>
 				</Link>
 
-				<ul className="hidden items-center gap-6 xl:gap-7 lg:flex">
+				<ul className="hidden items-center gap-6 lg:flex xl:gap-7">
 					{NAV_ITEMS.map((item) => (
 						<li key={item.id}>
 							<a
 								href={`#${item.id}`}
-								className="text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-primary)]"
+								className="text-label font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-primary)]"
 							>
 								{item.label}
 							</a>
@@ -68,93 +90,117 @@ export default function Navbar() {
 				<div className="hidden items-center gap-2 md:flex">
 					<SpringThemeSelector />
 					<AnimatedThemeToggler />
-
-					<button
-						type="button"
-						onClick={openCvModal}
-						className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[var(--border-card)] bg-[var(--bg-surface)] px-3.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-card-hover)] hover:bg-[var(--bg-elevated)]"
-					>
+					<Button variant="secondary" size="sm" onClick={openCvModal}>
 						<FileText className="h-4 w-4 text-[var(--accent-primary)]" />
-						<span>CV</span>
-					</button>
-
-					<a
-						href="#contact"
-						className="inline-flex h-9 items-center justify-center rounded-xl bg-[var(--accent-primary)] px-4 text-sm font-semibold text-[var(--accent-on-primary)] transition-opacity hover:opacity-90"
-					>
-						Let&apos;s Talk
-					</a>
+						CV
+					</Button>
+					<ButtonLink href="#contact" size="sm">
+						Let&apos;s talk
+					</ButtonLink>
 				</div>
 
 				<div className="flex items-center gap-2 md:hidden">
-					<AnimatedThemeToggler />
-
-					<button
-						type="button"
-						aria-label={
-							mobileOpen ? "Close navigation menu" : "Open navigation menu"
-						}
+					<AnimatedThemeToggler className="h-10 w-10" />
+					<Button
+						variant="secondary"
+						size="icon"
+						aria-label={mobileOpen ? "Close menu" : "Open menu"}
 						aria-expanded={mobileOpen}
-						aria-controls="mobile-control-menu"
+						aria-controls="mobile-menu"
 						onClick={() => setMobileOpen((prev) => !prev)}
-						className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-card)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
 					>
-						{mobileOpen ? (
-							<X className="h-4 w-4" />
-						) : (
-							<Menu className="h-4 w-4" />
-						)}
-					</button>
+						<AnimatePresence mode="wait" initial={false}>
+							<motion.span
+								key={mobileOpen ? "close" : "open"}
+								initial={{ opacity: 0, rotate: -45 }}
+								animate={{ opacity: 1, rotate: 0 }}
+								exit={{ opacity: 0, rotate: 45 }}
+								transition={{ duration: DURATION.ui, ease: EASE_OUT }}
+								className="flex"
+							>
+								{mobileOpen ? (
+									<X className="h-5 w-5" />
+								) : (
+									<Menu className="h-5 w-5" />
+								)}
+							</motion.span>
+						</AnimatePresence>
+					</Button>
 				</div>
 			</nav>
 
-			{mobileOpen && (
-				<div
-					id="mobile-control-menu"
-					className="border-t border-[var(--border-card)] bg-[var(--bg-canvas)] px-4 py-4 md:hidden"
-				>
-					<div className="mb-3 flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2">
-						<span className="text-xs font-semibold text-[var(--text-secondary)]">
-							Theme Palette
-						</span>
-						<SpringThemeSelector />
-					</div>
+			<AnimatePresence>
+				{mobileOpen && (
+					<>
+						<motion.div
+							key="menu-backdrop"
+							aria-hidden="true"
+							onClick={closeMenu}
+							initial={{ opacity: 0 }}
+							animate={{ opacity: 1 }}
+							exit={{ opacity: 0 }}
+							transition={{ duration: DURATION.ui }}
+							className="fixed inset-x-0 top-16 bottom-0 z-40 bg-black/50 backdrop-blur-sm md:hidden"
+						/>
+						<motion.div
+							key="menu-panel"
+							id="mobile-menu"
+							ref={menuRef}
+							initial={{ opacity: 0, y: -8 }}
+							animate={{ opacity: 1, y: 0 }}
+							exit={{ opacity: 0, y: -8 }}
+							transition={{ duration: DURATION.overlay, ease: EASE_OUT }}
+							className="absolute inset-x-0 top-16 z-50 border-b border-[var(--border-card)] bg-[var(--bg-canvas)] px-4 pt-4 pb-5 shadow-2xl md:hidden"
+						>
+							<ul className="grid grid-cols-2 gap-2">
+								{NAV_ITEMS.map((item, index) => (
+									<motion.li
+										key={item.id}
+										initial={{ opacity: 0, y: -6 }}
+										animate={{ opacity: 1, y: 0 }}
+										transition={{
+											duration: DURATION.ui,
+											ease: EASE_OUT,
+											delay: 0.03 * index,
+										}}
+									>
+										<a
+											href={`#${item.id}`}
+											onClick={closeMenu}
+											className="flex h-12 items-center rounded-control border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 text-label font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-card-hover)]"
+										>
+											{item.label}
+										</a>
+									</motion.li>
+								))}
+							</ul>
 
-					<ul className="grid grid-cols-2 gap-2">
-						{NAV_ITEMS.map((item) => (
-							<li key={item.id}>
-								<a
-									href={`#${item.id}`}
-									onClick={() => setMobileOpen(false)}
-									className="block rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-card-hover)]"
+							<div className="mt-4 flex items-center justify-between rounded-control border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2">
+								<span className="text-label font-medium text-[var(--text-secondary)]">
+									Theme
+								</span>
+								<SpringThemeSelector />
+							</div>
+
+							<div className="mt-4 grid grid-cols-2 gap-2">
+								<Button
+									variant="secondary"
+									onClick={() => {
+										closeMenu();
+										openCvModal();
+									}}
 								>
-									{item.label}
-								</a>
-							</li>
-						))}
-					</ul>
-					<div className="mt-3 flex items-center gap-2.5 border-t border-[var(--border-subtle)] pt-3">
-						<button
-							type="button"
-							onClick={() => {
-								setMobileOpen(false);
-								openCvModal();
-							}}
-							className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--border-card)] bg-[var(--bg-surface)] py-2.5 text-sm font-medium text-[var(--text-primary)]"
-						>
-							<FileText className="h-4 w-4 text-[var(--accent-primary)]" />
-							<span>Preview CV</span>
-						</button>
-						<a
-							href="#contact"
-							onClick={() => setMobileOpen(false)}
-							className="inline-flex flex-1 items-center justify-center rounded-xl bg-[var(--accent-primary)] py-2.5 text-sm font-semibold text-[var(--accent-on-primary)]"
-						>
-							Let&apos;s Talk
-						</a>
-					</div>
-				</div>
-			)}
+									<FileText className="h-4 w-4 text-[var(--accent-primary)]" />
+									Preview CV
+								</Button>
+								<ButtonLink href="#contact" onClick={closeMenu}>
+									Let&apos;s talk
+								</ButtonLink>
+							</div>
+						</motion.div>
+					</>
+				)}
+			</AnimatePresence>
 		</header>
 	);
 }

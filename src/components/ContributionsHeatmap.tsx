@@ -3,20 +3,20 @@
 import { useMemo, useState } from "react";
 import { PROFILE } from "@/src/data/profile";
 
-type HeatmapCell = {
-	date: string;
-	level: 0 | 1 | 2 | 3 | 4;
-};
+type Level = 0 | 1 | 2 | 3 | 4;
+type HeatmapCell = { date: string; level: Level };
 
-const LEVEL_LABELS: Record<0 | 1 | 2 | 3 | 4, string> = {
+const MOBILE_WEEKS = 16;
+
+const LEVEL_LABELS: Record<Level, string> = {
 	0: "No contributions",
-	1: "Low activity",
+	1: "Light activity",
 	2: "Moderate activity",
 	3: "High activity",
-	4: "Peak sprint activity",
+	4: "Peak activity",
 };
 
-const LEVEL_STYLES: Record<0 | 1 | 2 | 3 | 4, string> = {
+const LEVEL_COLORS: Record<Level, string> = {
 	0: "var(--heatmap-0)",
 	1: "var(--heatmap-1)",
 	2: "var(--heatmap-2)",
@@ -24,25 +24,31 @@ const LEVEL_STYLES: Record<0 | 1 | 2 | 3 | 4, string> = {
 	4: "var(--heatmap-4)",
 };
 
-const buildWeeks = (startDate: string, levelsStr: string): HeatmapCell[][] => {
-	const start = new Date(`${startDate}T00:00:00Z`);
+const buildWeeks = (startDate: string, levels: string): HeatmapCell[][] => {
+	const start = new Date(`${startDate}T00:00:00Z`).getTime();
 	const weeks: HeatmapCell[][] = [];
-	const totalDays = levelsStr.length;
-
-	for (let offset = 0; offset < totalDays; offset += 7) {
+	for (let offset = 0; offset < levels.length; offset += 7) {
 		const week: HeatmapCell[] = [];
-		for (let day = 0; day < 7 && offset + day < totalDays; day += 1) {
+		for (let day = 0; day < 7 && offset + day < levels.length; day += 1) {
 			const idx = offset + day;
-			const current = new Date(start.getTime() + idx * 86_400_000);
-			const iso = current.toISOString().slice(0, 10);
-			const raw = Number(levelsStr[idx] ?? 0);
-			const level = (raw >= 0 && raw <= 4 ? raw : 0) as 0 | 1 | 2 | 3 | 4;
-			week.push({ date: iso, level });
+			const raw = Number(levels[idx] ?? 0);
+			week.push({
+				date: new Date(start + idx * 86_400_000).toISOString().slice(0, 10),
+				level: (raw >= 0 && raw <= 4 ? raw : 0) as Level,
+			});
 		}
 		weeks.push(week);
 	}
 	return weeks;
 };
+
+const formatDate = (iso: string) =>
+	new Intl.DateTimeFormat("en-US", {
+		month: "short",
+		day: "numeric",
+		year: "numeric",
+		timeZone: "UTC",
+	}).format(new Date(`${iso}T00:00:00Z`));
 
 export default function ContributionsHeatmap() {
 	const { startDate, contributionLevels, rangeLabel } = PROFILE.githubTelemetry;
@@ -54,68 +60,80 @@ export default function ContributionsHeatmap() {
 		date: "2026-11-03",
 		level: 3,
 	});
+	const mobileCutoff = weeks.length - MOBILE_WEEKS;
 
 	return (
-		<div className="control-card flex h-full flex-col justify-between p-5">
-			<div className="flex flex-wrap items-center justify-between gap-3">
+		<div className="control-card flex h-full flex-col p-5 sm:p-6">
+			<div className="flex flex-wrap items-start justify-between gap-3">
 				<div>
-					<p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
-						Contributions Heatmap
-					</p>
-					<p className="mt-0.5 font-mono text-[11px] text-[var(--text-muted)]">
-						{rangeLabel} &middot; {selected.date}:{" "}
-						{LEVEL_LABELS[selected.level]}
+					<h3 className="text-label font-semibold text-[var(--text-primary)]">
+						Contribution activity
+					</h3>
+					<p className="mt-1 text-caption text-[var(--text-muted)]">
+						<span className="md:hidden">Last {MOBILE_WEEKS} weeks</span>
+						<span className="hidden md:inline">{rangeLabel}</span>
 					</p>
 				</div>
-
-				<div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+				<div className="flex items-center gap-1.5 text-caption text-[var(--text-muted)]">
 					<span>Less</span>
 					{([0, 1, 2, 3, 4] as const).map((lvl) => (
 						<span
 							key={lvl}
-							className="h-2.5 w-2.5 rounded-[2px] border border-[var(--border-subtle)]"
-							style={{ backgroundColor: LEVEL_STYLES[lvl] }}
 							aria-hidden="true"
+							className="h-3 w-3 rounded-[3px]"
+							style={{ backgroundColor: LEVEL_COLORS[lvl] }}
 						/>
 					))}
 					<span>More</span>
 				</div>
 			</div>
 
-			<div className="mt-4 overflow-x-auto pb-1">
-				<div
-					className="inline-grid grid-flow-col gap-1"
-					role="grid"
-					aria-label="GitHub contributions heatmap across 52 weeks"
-				>
-					{weeks.map((week, weekIdx) => (
-						<div
-							key={week[0]?.date ?? weekIdx}
-							className="grid grid-rows-7 gap-1"
-						>
-							{week.map((cell) => {
-								const isSelected = selected.date === cell.date;
-								return (
-									<button
-										key={cell.date}
-										type="button"
-										onMouseEnter={() => setSelected(cell)}
-										onFocus={() => setSelected(cell)}
-										onClick={() => setSelected(cell)}
-										aria-label={`${cell.date}: ${LEVEL_LABELS[cell.level]}`}
-										className={`h-2.5 w-2.5 rounded-[2px] border transition-transform hover:scale-125 ${
-											isSelected
-												? "border-[var(--accent-primary)] ring-1 ring-[var(--accent-primary)]"
-												: "border-[var(--border-subtle)]"
-										}`}
-										style={{ backgroundColor: LEVEL_STYLES[cell.level] }}
-									/>
-								);
-							})}
-						</div>
-					))}
-				</div>
+			<div
+				role="grid"
+				aria-label="GitHub contribution heatmap"
+				className="no-scrollbar mt-5 flex justify-between gap-[3px] overflow-x-auto md:justify-start"
+			>
+				{weeks.map((week, weekIdx) => (
+					<div
+						key={week[0]?.date ?? weekIdx}
+						role="row"
+						className={`grid-rows-7 gap-[3px] ${
+							weekIdx < mobileCutoff ? "hidden md:grid" : "grid"
+						}`}
+					>
+						{week.map((cell) => {
+							const isSelected = selected.date === cell.date;
+							return (
+								<button
+									key={cell.date}
+									type="button"
+									role="gridcell"
+									onMouseEnter={() => setSelected(cell)}
+									onFocus={() => setSelected(cell)}
+									onClick={() => setSelected(cell)}
+									aria-label={`${formatDate(cell.date)}: ${LEVEL_LABELS[cell.level]}`}
+									className={`h-4 w-4 rounded-[3px] transition-transform duration-150 hover:scale-125 md:h-[9px] md:w-[9px] lg:h-[11px] lg:w-[11px] ${
+										isSelected
+											? "ring-2 ring-[var(--accent-primary)] ring-offset-1 ring-offset-[var(--bg-surface)]"
+											: ""
+									}`}
+									style={{ backgroundColor: LEVEL_COLORS[cell.level] }}
+								/>
+							);
+						})}
+					</div>
+				))}
 			</div>
+
+			<p
+				aria-live="polite"
+				className="mt-auto pt-5 text-label text-[var(--text-secondary)]"
+			>
+				<span className="font-semibold text-[var(--text-primary)]">
+					{formatDate(selected.date)}
+				</span>{" "}
+				· {LEVEL_LABELS[selected.level]}
+			</p>
 		</div>
 	);
 }

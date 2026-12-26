@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { FaAws, FaJava } from "react-icons/fa6";
 import {
+	SiAnsible,
 	SiApachekafka,
 	SiApachespark,
 	SiCloudflare,
@@ -31,6 +32,7 @@ import {
 	SiStripe,
 	SiTailwindcss,
 	SiTanstack,
+	SiTerraform,
 	SiTraefikproxy,
 	SiTurborepo,
 	SiTypescript,
@@ -91,6 +93,8 @@ const BRAND_COLORS: Record<TechIconKey, string> = {
 	stripe: "#635BFF",
 	git: "#F05032",
 	github: "currentColor",
+	ansible: "#EE0000",
+	terraform: "#844FBA",
 };
 
 export default function TechIcon({
@@ -428,5 +432,11 @@ export default function TechIcon({
 			return <SiGit className={className} style={style} aria-hidden="true" />;
 		case "github":
 			return <SiGithub className={className} aria-hidden="true" />;
+		case "ansible":
+			return <SiAnsible className={className} style={style} aria-hidden="true" />;
+		case "terraform":
+			return (
+				<SiTerraform className={className} style={style} aria-hidden="true" />
+			);
 	}
 }

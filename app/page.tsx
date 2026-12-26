@@ -12,7 +12,10 @@ import TechStackSection from "@/src/components/TechStackSection";
 
 export default function Home() {
 	return (
-		<div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+		<div
+			id="page-root"
+			className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)]"
+		>
 			<Navbar />
 
 			<main id="main-content">

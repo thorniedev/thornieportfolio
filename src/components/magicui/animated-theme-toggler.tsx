@@ -83,7 +83,7 @@ export function AnimatedThemeToggler({
 			aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
 			title={isDark ? "Switch to light mode" : "Switch to dark mode"}
 			className={cn(
-				"relative inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-card)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:border-[var(--border-card-hover)] hover:bg-[var(--bg-elevated)]",
+				"relative inline-flex h-9 w-9 items-center justify-center rounded-control border border-[var(--border-card)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:border-[var(--border-card-hover)] hover:bg-[var(--bg-elevated)]",
 				className,
 			)}
 		>
@@ -112,7 +112,7 @@ export function SpringThemeSelector({ className }: { className?: string }) {
 			role="group"
 			aria-label="Theme palette"
 			className={cn(
-				"inline-flex h-9 items-center gap-1 rounded-xl border border-[var(--border-card)] bg-[var(--bg-surface)] p-1",
+				"inline-flex h-9 items-center gap-1 rounded-control border border-[var(--border-card)] bg-[var(--bg-surface)] p-1",
 				className,
 			)}
 		>

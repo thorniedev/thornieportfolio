@@ -1,16 +1,33 @@
+import { ExternalLink } from "lucide-react";
+import { FaGithub } from "react-icons/fa6";
 import { MagicCard } from "@/src/components/magicui/magic-card";
 import { NumberTicker } from "@/src/components/magicui/number-ticker";
+import { ButtonLink } from "@/src/components/ui/button";
+import { SectionHeader } from "@/src/components/ui/section-header";
 import { PROFILE } from "@/src/data/profile";
 import ContributionsHeatmap from "./ContributionsHeatmap";
-import { MotionReveal } from "./MotionPrimitives";
+import { RevealGroup, RevealItem } from "./MotionPrimitives";
 
 const LANGUAGE_DOTS: Record<string, string> = {
 	Java: "#F89820",
 	TypeScript: "#3178C6",
 };
 
+const formatDate = (iso: string) =>
+	new Intl.DateTimeFormat("en-US", {
+		month: "short",
+		day: "numeric",
+		timeZone: "UTC",
+	}).format(new Date(`${iso}T00:00:00Z`));
+
 export default function ContributionsSection() {
 	const telemetry = PROFILE.githubTelemetry;
+
+	const stats = [
+		{ label: "Contributions this year", value: telemetry.yearlyContributions },
+		{ label: "Public repositories", value: telemetry.publicRepos },
+		{ label: "Active days", value: telemetry.activeDays },
+	];
 
 	return (
 		<section
@@ -18,182 +35,140 @@ export default function ContributionsSection() {
 			className="border-b border-[var(--border-card)] py-20 sm:py-24"
 		>
 			<div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-				<MotionReveal>
-					<div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-						<div>
-							<p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent-primary)]">
-								OPEN SOURCE · contributions.sh
-							</p>
-							<h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-								GitHub Activity &amp; Repositories
-							</h2>
-						</div>
-						<a
+				<SectionHeader
+					index="06"
+					eyebrow="Open source"
+					title="GitHub activity"
+					aside={
+						<ButtonLink
 							href={telemetry.profileUrl}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="inline-flex items-center gap-2 self-start rounded-full border border-[var(--border-card)] bg-[var(--bg-surface)] px-4 py-1.5 font-mono text-xs font-semibold text-[var(--accent-primary)] transition-colors hover:border-[var(--border-card-hover)] sm:self-auto"
+							variant="secondary"
 						>
-							<span
-								className="h-2 w-2 rounded-full bg-[var(--status-up)]"
-								aria-hidden="true"
-							/>
-							<span>{`github.com/${telemetry.username}`}</span>
-						</a>
-					</div>
+							<FaGithub className="h-4 w-4" />
+							@{telemetry.username}
+						</ButtonLink>
+					}
+				/>
 
-					<div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
-						<MagicCard className="lg:col-span-4 p-6">
-							<div className="flex h-full flex-col justify-between">
-								<div>
-									<div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3.5">
-										<span className="text-sm font-semibold text-[var(--text-secondary)]">
-											GitHub Profile
-										</span>
-										<span className="rounded-full border border-[var(--status-up-border)] bg-[var(--status-up-soft)] px-3 py-0.5 font-mono text-xs font-semibold text-[var(--status-up)]">
-											@{telemetry.username}
-										</span>
+				<RevealGroup className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
+					<RevealItem className="lg:col-span-4">
+						<MagicCard className="h-full p-5 sm:p-6">
+							<dl className="grid grid-cols-3 gap-4 lg:grid-cols-1 lg:gap-6">
+								{stats.map((stat) => (
+									<div key={stat.label}>
+										<dt className="text-caption text-[var(--text-muted)]">
+											{stat.label}
+										</dt>
+										<dd className="mt-1 text-h3 font-bold tabular-nums text-[var(--text-primary)] lg:text-h2">
+											<NumberTicker value={stat.value} />
+										</dd>
 									</div>
-
-									<dl className="mt-5 grid grid-cols-2 gap-4">
-										<div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
-											<dt className="text-xs text-[var(--text-muted)]">
-												Yearly Commits
-											</dt>
-											<dd className="mt-1 font-mono text-2xl font-bold text-[var(--text-primary)]">
-												<NumberTicker value={telemetry.yearlyContributions} />
-											</dd>
-										</div>
-										<div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
-											<dt className="text-xs text-[var(--text-muted)]">
-												Public Repos
-											</dt>
-											<dd className="mt-1 font-mono text-2xl font-bold text-[var(--text-primary)]">
-												<NumberTicker value={telemetry.publicRepos} />
-											</dd>
-										</div>
-									</dl>
-								</div>
-
-								<div className="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-4 text-xs sm:text-sm text-[var(--text-secondary)]">
-									<span>Active Days</span>
-									<span className="font-mono font-semibold text-[var(--accent-primary)]">
-										<NumberTicker value={telemetry.activeDays} /> days / yr
-									</span>
-								</div>
-							</div>
+								))}
+							</dl>
 						</MagicCard>
+					</RevealItem>
 
-						<div className="lg:col-span-8">
-							<ContributionsHeatmap />
-						</div>
-					</div>
+					<RevealItem className="lg:col-span-8">
+						<ContributionsHeatmap />
+					</RevealItem>
 
-					<div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
-						<MagicCard className="lg:col-span-5 p-6">
-							<div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3.5">
-								<div>
-									<p className="text-xs font-medium text-[var(--text-muted)]">
-										Recent Git Activity
-									</p>
+					<RevealItem className="lg:col-span-5">
+						<MagicCard className="h-full p-5 sm:p-6">
+							<div className="flex items-start justify-between gap-3">
+								<div className="min-w-0">
+									<h3 className="text-label font-semibold text-[var(--text-primary)]">
+										Recent commits
+									</h3>
 									<a
 										href={telemetry.recentRepo.url}
 										target="_blank"
 										rel="noopener noreferrer"
-										className="mt-0.5 inline-block font-mono text-sm font-bold text-[var(--accent-primary)] hover:underline"
+										className="mt-1 inline-block truncate font-mono text-caption text-[var(--accent-primary)] hover:underline"
 									>
 										{telemetry.recentRepo.name}
 									</a>
 								</div>
-								<span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-0.5 font-mono text-xs text-[var(--text-secondary)]">
+								<span className="shrink-0 rounded-md bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-caption text-[var(--text-secondary)]">
 									{telemetry.recentRepo.branch}
 								</span>
 							</div>
 
-							<ul className="mt-4 space-y-3">
+							<ul className="mt-4 divide-y divide-[var(--border-subtle)]">
 								{telemetry.recentRepo.commits.map((commit) => (
-									<li
-										key={commit.sha}
-										className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5 transition-colors hover:border-[var(--border-card-hover)]"
-									>
-										<div className="flex items-center justify-between gap-2">
+									<li key={commit.sha} className="py-3 first:pt-0 last:pb-0">
+										<p className="text-label text-[var(--text-primary)]">
+											{commit.message}
+										</p>
+										<div className="mt-1 flex items-center gap-3 text-caption text-[var(--text-muted)]">
 											<a
 												href={commit.url}
 												target="_blank"
 												rel="noopener noreferrer"
-												className="font-mono text-xs font-bold text-[var(--accent-primary)] hover:underline"
+												className="font-mono text-[var(--accent-primary)] hover:underline"
 											>
 												{commit.sha}
 											</a>
-											<span className="font-mono text-xs text-[var(--text-muted)]">
-												{commit.date}
-											</span>
+											<span>{formatDate(commit.date)}</span>
 										</div>
-										<p className="mt-1.5 text-sm leading-relaxed text-[var(--text-primary)]">
-											{commit.message}
-										</p>
 									</li>
 								))}
 							</ul>
 						</MagicCard>
+					</RevealItem>
 
-						<MagicCard className="lg:col-span-7 p-6">
-							<div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3.5">
-								<h3 className="text-sm font-semibold text-[var(--text-secondary)]">
-									Active Repositories
+					<RevealItem className="lg:col-span-7">
+						<MagicCard className="h-full p-5 sm:p-6">
+							<div className="flex items-center justify-between">
+								<h3 className="text-label font-semibold text-[var(--text-primary)]">
+									Active repositories
 								</h3>
-								<span className="font-mono text-xs text-[var(--text-muted)]">
+								<span className="text-caption text-[var(--text-muted)]">
 									{telemetry.activeRepos.length} repositories
 								</span>
 							</div>
 
-							<div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+							<ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
 								{telemetry.activeRepos.map((repo) => (
-									<a
-										key={repo.name}
-										href={repo.url}
-										target="_blank"
-										rel="noopener noreferrer"
-										className="group flex h-full flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 transition-colors hover:border-[var(--border-card-hover)]"
-									>
-										<div>
-											<div className="flex items-center justify-between gap-2">
-												<span className="truncate font-mono text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)]">
+									<li key={repo.name}>
+										<a
+											href={repo.url}
+											target="_blank"
+											rel="noopener noreferrer"
+											className="group flex h-full flex-col rounded-control bg-[var(--bg-elevated)] p-4 transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-[var(--bg-chip)]"
+										>
+											<span className="flex items-center justify-between gap-2">
+												<span className="truncate font-mono text-label font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)]">
 													{repo.name}
 												</span>
-												<span
-													className="font-mono text-xs text-[var(--text-muted)]"
-													aria-hidden="true"
-												>
-													↗
-												</span>
-											</div>
-											<p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-												{repo.description}
-											</p>
-										</div>
-
-										<div className="mt-3 flex items-center justify-between border-t border-[var(--border-subtle)] pt-2.5 font-mono text-xs text-[var(--text-muted)]">
-											<span className="inline-flex items-center gap-1.5">
-												<span
-													className="h-2.5 w-2.5 rounded-full"
-													style={{
-														backgroundColor:
-															LANGUAGE_DOTS[repo.language] ??
-															"var(--accent-primary)",
-													}}
-													aria-hidden="true"
-												/>
-												<span>{repo.language}</span>
+												<ExternalLink className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
 											</span>
-											<span>{repo.updatedAt}</span>
-										</div>
-									</a>
+											<span className="mt-2 text-label text-[var(--text-secondary)]">
+												{repo.description}
+											</span>
+											<span className="mt-auto flex items-center justify-between pt-3 text-caption text-[var(--text-muted)]">
+												<span className="inline-flex items-center gap-1.5">
+													<span
+														aria-hidden="true"
+														className="h-2.5 w-2.5 rounded-full"
+														style={{
+															backgroundColor:
+																LANGUAGE_DOTS[repo.language] ??
+																"var(--accent-primary)",
+														}}
+													/>
+													{repo.language}
+												</span>
+												<span>Updated {formatDate(repo.updatedAt)}</span>
+											</span>
+										</a>
+									</li>
 								))}
-							</div>
+							</ul>
 						</MagicCard>
-					</div>
-				</MotionReveal>
+					</RevealItem>
+				</RevealGroup>
 			</div>
 		</section>
 	);

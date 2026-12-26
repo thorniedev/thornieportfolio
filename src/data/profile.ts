@@ -44,7 +44,9 @@ export type TechIconKey =
 	| "keycloak"
 	| "stripe"
 	| "git"
-	| "github";
+	| "github"
+	| "ansible"
+	| "terraform";
 
 export type ProficiencyLevel = "CORE" | "PRODUCTION" | "ADVANCED";
 
@@ -186,6 +188,37 @@ export interface GitHubTelemetry {
 	activeRepos: GitRepoItem[];
 }
 
+export type TrafficNodeId = "gateway" | "iam" | "services" | "kafka";
+
+export interface TrafficNode {
+	id: TrafficNodeId;
+	label: string;
+	detail: string;
+	icon: TechIconKey;
+	x: number;
+	y: number;
+}
+
+export interface TrafficStep {
+	id: string;
+	from: TrafficNodeId | "client";
+	to: TrafficNodeId;
+	title: string;
+	detail: string;
+}
+
+export type TerminalLine =
+	| { kind: "cmd"; text: string }
+	| { kind: "ok"; name: string; note: string }
+	| { kind: "out"; text: string };
+
+export interface PlatformLayer {
+	id: string;
+	name: string;
+	summary: string;
+	tools: { name: string; icon: TechIconKey }[];
+}
+
 export interface HeroDomainPill {
 	id: string;
 	label: string;
@@ -200,6 +233,7 @@ export const PROFILE = {
 	brandPrimary: "thornie.dev",
 	brandDomain: "chanthorndev.site",
 	brandLogoPath: "/microservices-logo.png",
+	brandMarkPath: "/brand/tricube-logo.svg",
 	handle: "thorniedev",
 	passId: "KC-2026-001",
 	passRole: "Software Engineer • Spring Microservices",
@@ -220,94 +254,164 @@ export const PROFILE = {
 	footerBio:
 		"Full-Stack Software Engineer & Spring Microservices Developer based in Cambodia. Building scalable, event-driven systems from code to production.",
 
-	serviceMeshTelemetry: {
-		title: "Service Mesh",
-		locationPin: "Phnom Penh, KH • 11.55°N, 104.92°E",
-		metrics: [
-			{ label: "JVM Heap (ZGC)", value: "42%", percent: 68 },
-			{ label: "Kafka CDC Stream", value: "12.4k/s", percent: 86 },
-			{ label: "Service Uptime", value: "99.98%", percent: 99 },
-		],
-		footer: [
-			{ key: "Latency", value: "18ms" },
-			{ key: "Region", value: "AP-SE-1" },
-			{ key: "Consul", value: "Synced" },
-		],
+	trafficMesh: {
+		nodes: [
+			{
+				id: "gateway",
+				label: "Gateway",
+				detail: "Routing & rate limits",
+				icon: "springcloud",
+				x: 28,
+				y: 76,
+			},
+			{
+				id: "iam",
+				label: "IAM",
+				detail: "OAuth2 / OIDC tokens",
+				icon: "springsecurity",
+				x: 24,
+				y: 22,
+			},
+			{
+				id: "services",
+				label: "Services",
+				detail: "Domain microservices",
+				icon: "springboot",
+				x: 78,
+				y: 76,
+			},
+			{
+				id: "kafka",
+				label: "Kafka",
+				detail: "Event streaming",
+				icon: "kafka",
+				x: 76,
+				y: 22,
+			},
+		] satisfies TrafficNode[],
+		steps: [
+			{
+				id: "ingress",
+				from: "client",
+				to: "gateway",
+				title: "Request in",
+				detail: "An HTTPS request reaches the API gateway.",
+			},
+			{
+				id: "auth",
+				from: "gateway",
+				to: "iam",
+				title: "Verify IAM",
+				detail: "The gateway validates the token with IAM over OAuth2 / OIDC.",
+			},
+			{
+				id: "route",
+				from: "gateway",
+				to: "services",
+				title: "Route call",
+				detail: "The authorized call is routed to the right domain service.",
+			},
+			{
+				id: "publish",
+				from: "services",
+				to: "kafka",
+				title: "Emit event",
+				detail: "The service commits and publishes a domain event to Kafka.",
+			},
+		] satisfies TrafficStep[],
 	},
 
-	terminalBootLines: [
-		{
-			prompt: "$ ./gradlew :gateway:bootRun",
-			output: "Compiling Java 25 LTS modules... UP-TO-DATE",
-			tone: "command" as const,
-		},
-		{
-			prompt: "[netty] PlatformApplication",
-			output: "Started in 1.41s (Spring Boot 4.1.0)",
-			tone: "info" as const,
-		},
-		{
-			prompt: "[consul] Service Registry",
-			output: "Synced 9 microservices • Vault PKI active",
-			tone: "accent" as const,
-		},
-		{
-			prompt: "$ curl -s /actuator/health",
-			output: '{"status":"UP","mesh":"HEALTHY"}',
-			tone: "health" as const,
-		},
-	],
+	heroTerminal: [
+		{ kind: "cmd", text: "docker compose up -d" },
+		{ kind: "ok", name: "iam-service", note: "OAuth2 · OIDC :9000" },
+		{ kind: "ok", name: "api-gateway", note: "Cloud Gateway :8080" },
+		{ kind: "ok", name: "kafka", note: "KRaft · 3 topics" },
+		{ kind: "ok", name: "services", note: "Spring Boot 4 · J25" },
+		{ kind: "cmd", text: "curl -s :8080/actuator/health" },
+		{ kind: "out", text: '{"status":"UP","services":4}' },
+	] satisfies TerminalLine[],
 
-	heroCompactMetrics: [
+	heroHighlights: [
 		{
 			label: "Microservices",
 			value: "Spring Cloud + gRPC",
-			meta: "OAuth2 PKCE • Kafka CDC",
+			meta: "OAuth2 PKCE · Kafka CDC",
+			icon: "springcloud",
 		},
 		{
 			label: "Architecture",
 			value: "Hexagonal & DDD",
-			meta: "Clean Ports & Adapters",
+			meta: "Clean ports & adapters",
+			icon: "hexagonal",
 		},
-	],
+	] satisfies { label: string; value: string; meta: string; icon: TechIconKey }[],
+
+	platformLayers: [
+		{
+			id: "services",
+			name: "Services",
+			summary: "Domain services written in Java and Python, built around clean, testable boundaries.",
+			tools: [
+				{ name: "Spring Boot", icon: "springboot" },
+				{ name: "FastAPI", icon: "fastapi" },
+				{ name: "Python", icon: "python" },
+				{ name: "Java", icon: "java" },
+			],
+		},
+		{
+			id: "delivery",
+			name: "Delivery",
+			summary: "Containers, infrastructure as code, and configuration management that ship every commit.",
+			tools: [
+				{ name: "Docker", icon: "docker" },
+				{ name: "Terraform", icon: "terraform" },
+				{ name: "Ansible", icon: "ansible" },
+				{ name: "Jenkins", icon: "jenkins" },
+			],
+		},
+		{
+			id: "cloud",
+			name: "Cloud & data",
+			summary: "Managed cloud compute, event streaming, and storage the services run on.",
+			tools: [
+				{ name: "AWS", icon: "aws" },
+				{ name: "Kafka", icon: "kafka" },
+				{ name: "PostgreSQL", icon: "postgresql" },
+				{ name: "Nginx", icon: "nginx" },
+			],
+		},
+	] satisfies PlatformLayer[],
 
 	heroBanner: {
-		topLeftMeta: "RUNTIME: JAVA 25 LTS // SPRING BOOT 4.1",
-		topRightMeta: "LATENCY: 18MS // ACTUATOR: UP",
-		badge: "ARCHITECTURE BRIEFING // V3.0",
-		availabilityStatus: "AVAILABLE FOR ROLES",
-		focusPlan: "SPRING MICROSERVICES & FULL-STACK 2026",
-		engineerPayload: "KIM CHANTHORN",
-		healthLabel: "UPTIME",
-		healthValue: "99.9%",
+		availability: "Available for software engineering roles",
 		headlineName: "Kim Chanthorn",
-		headlineMiddlePrefix: "builds systems from",
-		headlineCode: "CODE",
+		headlineLead: "builds resilient systems from",
+		headlineCode: "code",
 		headlineConnector: "to",
-		headlineScale: "SCALE",
+		headlineScale: "scale",
 		subtitle:
-			"Passionate about architecting Spring Boot microservices, event-driven Kafka & Debezium CDC pipelines, and scalable full-stack web applications.",
+			"Software engineer in Phnom Penh designing Spring Boot microservices, event-driven Kafka and Debezium CDC pipelines, and full-stack Next.js products.",
+		coreStack: "Java 25 · Spring Boot 4",
 		domains: [
 			{
 				id: "spring-ms",
-				label: "SPRING",
-				detail: "Hexagonal Java 25, Spring Boot 4 & OAuth2 microservices",
+				label: "Spring",
+				detail: "Hexagonal Java 25 and Spring Boot 4 services with OAuth2.",
 			},
 			{
 				id: "event-cdc",
-				label: "KAFKA / CDC",
-				detail: "Zero-data-loss Debezium WAL & Apache Kafka KRaft streams",
+				label: "Kafka / CDC",
+				detail: "Debezium change data capture streamed through Kafka KRaft.",
 			},
 			{
 				id: "fullstack",
-				label: "FULL-STACK",
-				detail: "Next.js 16 App Router, gRPC & automated cloud CI/CD",
+				label: "Full-stack",
+				detail: "Next.js 16 App Router frontends, gRPC, and automated CI/CD.",
 			},
 		] satisfies HeroDomainPill[],
 	},
 
 	about: {
-		sectionTag: "01 — ABOUT ME",
 		heading: "Distributed Backend Systems & Modern Web Applications",
 		paragraphs: [
 			"I am Kim Chanthorn (Thornie), a Software Engineer in Phnom Penh, Cambodia, building Spring Boot microservices and backend systems designed to stay reliable and maintainable as products grow.",
@@ -386,10 +490,10 @@ export const PROFILE = {
 			architectureRole: "Transactional RDBMS, PostGIS & Logical Replication",
 		},
 		{
-			name: "Nginx",
-			icon: "nginx",
+			name: "Ansible",
+			icon: "ansible",
 			ring: 2,
-			architectureRole: "Reverse Proxy, TLS Termination & Edge Routing",
+			architectureRole: "Configuration management and server provisioning playbooks",
 		},
 		{
 			name: "Next.js",
@@ -404,10 +508,10 @@ export const PROFILE = {
 			architectureRole: "Multi-Stage Containerization & Compose",
 		},
 		{
-			name: "Git",
-			icon: "git",
+			name: "Terraform",
+			icon: "terraform",
 			ring: 1,
-			architectureRole: "Distributed Version Control & Release Branching",
+			architectureRole: "Infrastructure as code for repeatable AWS environments",
 		},
 		{
 			name: "Java 25",
@@ -755,6 +859,20 @@ export const PROFILE = {
 					level: "CORE",
 					segments: 5,
 					roleNote: "Multi-stage container builds & compose stacks",
+				},
+				{
+					name: "Terraform",
+					icon: "terraform",
+					level: "PRODUCTION",
+					segments: 4,
+					roleNote: "Infrastructure as code for AWS environments",
+				},
+				{
+					name: "Ansible",
+					icon: "ansible",
+					level: "PRODUCTION",
+					segments: 4,
+					roleNote: "Server provisioning & configuration playbooks",
 				},
 				{
 					name: "HashiCorp Vault",
