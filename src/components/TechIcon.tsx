@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { type CSSProperties, useId } from "react";
 import { FaAws, FaJava } from "react-icons/fa6";
 import {
 	SiAnsible,
@@ -102,6 +102,7 @@ export default function TechIcon({
 	className = "h-4 w-4",
 	colored = true,
 }: TechIconProps) {
+	const gradId = useId();
 	const style: CSSProperties | undefined =
 		colored && BRAND_COLORS[icon] !== "currentColor"
 			? { color: BRAND_COLORS[icon] }
@@ -130,7 +131,7 @@ export default function TechIcon({
 					viewBox="0 0 24 24"
 					fill="none"
 					stroke="currentColor"
-					strokeWidth="1.9"
+					strokeWidth="2.1"
 					strokeLinecap="round"
 					strokeLinejoin="round"
 					className={className}
@@ -280,16 +281,25 @@ export default function TechIcon({
 		case "debezium":
 			return (
 				<svg
-					viewBox="0 0 24 24"
+					viewBox="0 0 96 96"
 					fill="none"
-					stroke="currentColor"
-					strokeWidth="2.1"
-					strokeLinecap="round"
 					className={className}
-					style={style}
 					aria-hidden="true"
 				>
-					<path d="M4 6h8M7 10h9M10 14h9M13 18h7" />
+					<defs>
+						<linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+							<stop offset="0%" stopColor="#8FD033" />
+							<stop offset="50%" stopColor="#4EC296" />
+							<stop offset="100%" stopColor="#3BB4E5" />
+						</linearGradient>
+					</defs>
+					<g fill={colored ? `url(#${gradId})` : "currentColor"}>
+						<path d="M 66.5 2.5 H 80 A 13.5 13.5 0 0 1 93.5 16 V 29.5 H 80 A 13.5 13.5 0 0 1 66.5 16 Z" />
+						<path d="M 2.5 66.5 H 16 A 13.5 13.5 0 0 1 29.5 80 V 93.5 H 16 A 13.5 13.5 0 0 1 2.5 80 Z" />
+						<path d="M 34.5 2.5 H 48 A 13.5 13.5 0 0 1 61.5 16 A 18.5 18.5 0 0 0 80 34.5 A 13.5 13.5 0 0 1 93.5 48 V 61.5 H 80 A 13.5 13.5 0 0 1 66.5 48 A 18.5 18.5 0 0 0 48 29.5 A 13.5 13.5 0 0 1 34.5 16 Z" />
+						<path d="M 2.5 34.5 H 16 A 13.5 13.5 0 0 1 29.5 48 A 18.5 18.5 0 0 0 48 66.5 A 13.5 13.5 0 0 1 61.5 80 V 93.5 H 48 A 13.5 13.5 0 0 1 34.5 80 A 18.5 18.5 0 0 0 16 61.5 A 13.5 13.5 0 0 1 2.5 48 Z" />
+						<path d="M 2.5 2.5 H 16 A 13.5 13.5 0 0 1 29.5 16 A 18.5 18.5 0 0 0 48 34.5 A 13.5 13.5 0 0 1 61.5 48 A 18.5 18.5 0 0 0 80 66.5 A 13.5 13.5 0 0 1 93.5 80 V 93.5 H 80 A 13.5 13.5 0 0 1 66.5 80 A 18.5 18.5 0 0 0 48 61.5 A 13.5 13.5 0 0 1 34.5 48 A 18.5 18.5 0 0 0 16 29.5 A 13.5 13.5 0 0 1 2.5 16 Z" />
+					</g>
 				</svg>
 			);
 		case "postgresql":

@@ -63,7 +63,7 @@ export function RoleTextAnimate({ roles, className }: RoleTextAnimateProps) {
 			/>
 			<span
 				aria-hidden="true"
-				className="truncate font-mono text-sm font-bold tracking-tight text-[var(--text-primary)] sm:text-[0.95rem]"
+				className="truncate font-mono text-label font-bold tracking-tight text-[var(--text-primary)] sm:text-body"
 			>
 				{displayText}
 				<span

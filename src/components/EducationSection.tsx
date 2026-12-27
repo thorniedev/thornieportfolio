@@ -139,7 +139,7 @@ export default function EducationSection() {
 					title="Education & training"
 					aside={
 						<div
-							role="tablist"
+							role="group"
 							aria-label="Filter education milestones"
 							className="inline-flex rounded-control border border-[var(--border-card)] bg-[var(--bg-surface)] p-1"
 						>
@@ -149,8 +149,7 @@ export default function EducationSection() {
 									<button
 										key={tab.id}
 										type="button"
-										role="tab"
-										aria-selected={active}
+										aria-pressed={active}
 										onClick={() => setFilter(tab.id)}
 										className={`relative h-10 rounded-lg px-4 text-label font-semibold transition-colors ${
 											active

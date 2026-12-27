@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
 	AnimatedThemeToggler,
-	SpringThemeSelector,
+	ThemePresetSelector,
 } from "@/src/components/magicui/animated-theme-toggler";
 import { Button, ButtonLink } from "@/src/components/ui/button";
 import { useFocusTrap } from "@/src/components/ui/modal";
@@ -37,7 +37,7 @@ export default function Navbar() {
 		const prevOverflow = document.body.style.overflow;
 		document.body.style.overflow = "hidden";
 		const onResize = () => {
-			if (window.innerWidth >= 768) setMobileOpen(false);
+			if (window.innerWidth >= 1280) setMobileOpen(false);
 		};
 		window.addEventListener("resize", onResize);
 		return () => {
@@ -55,18 +55,19 @@ export default function Navbar() {
 				<Link
 					href="/"
 					onClick={closeMenu}
+					aria-label={`${PROFILE.fullName} — Home`}
 					className="group flex shrink-0 items-center gap-2.5"
 				>
-					<span className="flex h-9 w-9 items-center justify-center rounded-control border border-[var(--border-card)] bg-[var(--bg-surface)] p-1.5 transition-transform duration-200 group-hover:scale-105">
+					<span className="flex h-8 w-8 items-center justify-center transition-transform duration-200 group-hover:scale-105">
 						<Image
 							src={PROFILE.brandLogoPath}
-							width={28}
-							height={28}
+							width={32}
+							height={32}
 							alt=""
-							className="h-6 w-6 object-contain brightness-125"
+							className="h-8 w-8 object-contain"
 						/>
 					</span>
-					<span className="text-base font-bold tracking-tight text-[var(--text-primary)]">
+					<span className="text-lg font-bold tracking-tight text-[var(--text-primary)]">
 						{PROFILE.brandName}
 						<span className="text-[var(--accent-primary)]">
 							{PROFILE.brandTld}
@@ -74,12 +75,12 @@ export default function Navbar() {
 					</span>
 				</Link>
 
-				<ul className="hidden items-center gap-6 lg:flex xl:gap-7">
+				<ul className="hidden items-center gap-6 xl:flex 2xl:gap-7">
 					{NAV_ITEMS.map((item) => (
 						<li key={item.id}>
 							<a
 								href={`#${item.id}`}
-								className="text-label font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-primary)]"
+								className="whitespace-nowrap text-label font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-primary)]"
 							>
 								{item.label}
 							</a>
@@ -87,20 +88,21 @@ export default function Navbar() {
 					))}
 				</ul>
 
-				<div className="hidden items-center gap-2 md:flex">
-					<SpringThemeSelector />
-					<AnimatedThemeToggler />
-					<Button variant="secondary" size="sm" onClick={openCvModal}>
-						<FileText className="h-4 w-4 text-[var(--accent-primary)]" />
-						CV
-					</Button>
-					<ButtonLink href="#contact" size="sm">
-						Let&apos;s talk
-					</ButtonLink>
-				</div>
+				<div className="flex shrink-0 items-center gap-2">
+					<div className="hidden items-center gap-2 md:flex">
+						<ThemePresetSelector variant="dropdown" />
+						<AnimatedThemeToggler />
+						<Button variant="secondary" size="sm" onClick={openCvModal}>
+							<FileText className="h-4 w-4 text-[var(--accent-primary)]" />
+							CV
+						</Button>
+						<ButtonLink href="#contact" size="sm">
+							Let&apos;s talk
+						</ButtonLink>
+					</div>
 
-				<div className="flex items-center gap-2 md:hidden">
-					<AnimatedThemeToggler className="h-10 w-10" />
+					<AnimatedThemeToggler className="h-10 w-10 md:hidden" />
+
 					<Button
 						variant="secondary"
 						size="icon"
@@ -108,6 +110,7 @@ export default function Navbar() {
 						aria-expanded={mobileOpen}
 						aria-controls="mobile-menu"
 						onClick={() => setMobileOpen((prev) => !prev)}
+						className="xl:hidden"
 					>
 						<AnimatePresence mode="wait" initial={false}>
 							<motion.span
@@ -140,7 +143,7 @@ export default function Navbar() {
 							animate={{ opacity: 1 }}
 							exit={{ opacity: 0 }}
 							transition={{ duration: DURATION.ui }}
-							className="fixed inset-x-0 top-16 bottom-0 z-40 bg-black/50 backdrop-blur-sm md:hidden"
+							className="fixed inset-x-0 top-16 bottom-0 z-40 bg-black/50 backdrop-blur-sm xl:hidden"
 						/>
 						<motion.div
 							key="menu-panel"
@@ -150,7 +153,7 @@ export default function Navbar() {
 							animate={{ opacity: 1, y: 0 }}
 							exit={{ opacity: 0, y: -8 }}
 							transition={{ duration: DURATION.overlay, ease: EASE_OUT }}
-							className="absolute inset-x-0 top-16 z-50 border-b border-[var(--border-card)] bg-[var(--bg-canvas)] px-4 pt-4 pb-5 shadow-2xl md:hidden"
+							className="absolute inset-x-0 top-16 z-50 border-b border-[var(--border-card)] bg-[var(--bg-canvas)] px-4 pt-4 pb-5 shadow-2xl xl:hidden"
 						>
 							<ul className="grid grid-cols-2 gap-2">
 								{NAV_ITEMS.map((item, index) => (
@@ -175,14 +178,14 @@ export default function Navbar() {
 								))}
 							</ul>
 
-							<div className="mt-4 flex items-center justify-between rounded-control border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2">
-								<span className="text-label font-medium text-[var(--text-secondary)]">
-									Theme
+							<div className="mt-4 rounded-control border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 md:hidden">
+								<span className="mb-2.5 block text-caption font-semibold text-[var(--text-secondary)]">
+									Theme &amp; Typography
 								</span>
-								<SpringThemeSelector />
+								<ThemePresetSelector variant="grid" />
 							</div>
 
-							<div className="mt-4 grid grid-cols-2 gap-2">
+							<div className="mt-4 grid grid-cols-2 gap-2 md:hidden">
 								<Button
 									variant="secondary"
 									onClick={() => {

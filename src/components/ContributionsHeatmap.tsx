@@ -93,14 +93,13 @@ export default function ContributionsHeatmap() {
 			</div>
 
 			<div
-				role="grid"
+				role="img"
 				aria-label="GitHub contribution heatmap"
 				className="no-scrollbar mt-5 flex justify-between gap-[3px] overflow-x-auto md:justify-start"
 			>
 				{weeks.map((week, weekIdx) => (
 					<div
 						key={week[0]?.date ?? weekIdx}
-						role="row"
 						className={`grid-rows-7 gap-[3px] ${
 							weekIdx < mobileCutoff ? "hidden md:grid" : "grid"
 						}`}
@@ -108,15 +107,12 @@ export default function ContributionsHeatmap() {
 						{week.map((cell) => {
 							const isSelected = selected.date === cell.date;
 							return (
-								<button
+								<span
 									key={cell.date}
-									type="button"
-									role="gridcell"
 									onMouseEnter={() => setSelected(cell)}
-									onFocus={() => setSelected(cell)}
 									onClick={() => setSelected(cell)}
-									aria-label={`${formatDate(cell.date)}: ${LEVEL_LABELS[cell.level]}`}
-									className={`h-4 w-4 rounded-[3px] transition-transform duration-150 hover:scale-125 md:h-[9px] md:w-[9px] lg:h-[11px] lg:w-[11px] ${
+									title={`${formatDate(cell.date)}: ${LEVEL_LABELS[cell.level]}`}
+									className={`block h-4 w-4 cursor-pointer rounded-[3px] transition-transform duration-150 hover:scale-125 md:h-[9px] md:w-[9px] lg:h-[11px] lg:w-[11px] ${
 										isSelected
 											? "ring-2 ring-[var(--accent-primary)] ring-offset-1 ring-offset-[var(--bg-surface)]"
 											: ""

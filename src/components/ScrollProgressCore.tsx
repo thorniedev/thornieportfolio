@@ -135,7 +135,7 @@ export default function ScrollProgressCore() {
 							width={28}
 							height={28}
 							alt=""
-							className="relative h-6 w-6 object-contain brightness-125 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-110 md:h-7 md:w-7"
+							className="relative h-6 w-6 object-contain transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-110 md:h-7 md:w-7"
 						/>
 					</button>
 				</motion.div>

@@ -69,9 +69,11 @@ function ProjectPreviewFrame({ project }: { project: ProjectShowcaseItem }) {
 						return (
 							<button
 								key={tab.id}
+								id={`project-tab-${project.id}-${tab.id}`}
 								type="button"
 								role="tab"
 								aria-selected={isActive}
+								aria-controls={`project-panel-${project.id}`}
 								onClick={() => setView(tab.id)}
 								className={`relative h-8 flex-1 rounded-lg px-3 text-label font-medium transition-colors ${
 									isActive
@@ -93,7 +95,12 @@ function ProjectPreviewFrame({ project }: { project: ProjectShowcaseItem }) {
 				</div>
 			</div>
 
-			<div className="flex-1 p-4 sm:p-5">
+			<div
+				id={`project-panel-${project.id}`}
+				role="tabpanel"
+				aria-labelledby={`project-tab-${project.id}-${view}`}
+				className="flex-1 p-4 sm:p-5"
+			>
 				<AnimatePresence mode="wait" initial={false}>
 					<motion.div key={view} {...panelSwap}>
 						{view === "preview" && project.previewImage ? (

@@ -62,7 +62,7 @@ export function BootTerminal() {
 			</div>
 
 			<div
-				className="flex-1 space-y-1.5 bg-[var(--bg-recessed)] p-4 font-mono text-[0.8125rem] leading-relaxed sm:p-5"
+				className="flex-1 space-y-1.5 bg-[var(--bg-recessed)] p-4 font-mono text-[0.875rem] leading-relaxed sm:p-5"
 				aria-label="Platform startup log"
 			>
 				{LINES.map((line, idx) => {

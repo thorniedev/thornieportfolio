@@ -9,6 +9,7 @@ import {
 } from "framer-motion";
 import { type CSSProperties, type PointerEvent, useState } from "react";
 import TechIcon from "@/src/components/TechIcon";
+import type { TechIconKey } from "@/src/data/profile";
 import { cn } from "@/src/lib/utils";
 
 interface TriCubeLogo3DProps {
@@ -24,6 +25,11 @@ type CubeId = "top" | "bottom-left" | "bottom-right";
 interface CubeConfig {
 	id: CubeId;
 	label: string;
+	frontIcon: TechIconKey;
+	leftIcon: TechIconKey;
+	leftGlow: string;
+	topIcon: TechIconKey;
+	topGlow: string;
 	dotColor: string;
 	accent: string;
 	glow: string;
@@ -40,6 +46,11 @@ const CUBES: readonly CubeConfig[] = [
 	{
 		id: "top",
 		label: "Spring",
+		frontIcon: "springboot",
+		leftIcon: "springcloud",
+		leftGlow: "rgba(95, 184, 50, 0.55)",
+		topIcon: "spring",
+		topGlow: "rgba(109, 179, 63, 0.55)",
 		dotColor: "#6DB33F",
 		accent: "#6DB33F",
 		glow: "rgba(109, 179, 63, 0.48)",
@@ -54,6 +65,11 @@ const CUBES: readonly CubeConfig[] = [
 	{
 		id: "bottom-left",
 		label: "Reactive Kafka",
+		frontIcon: "kafka",
+		leftIcon: "debezium",
+		leftGlow: "rgba(83, 198, 232, 0.55)",
+		topIcon: "mongodb",
+		topGlow: "rgba(71, 162, 72, 0.55)",
 		dotColor: "#38BDF8",
 		accent: "#38BDF8",
 		glow: "rgba(56, 189, 248, 0.45)",
@@ -68,6 +84,11 @@ const CUBES: readonly CubeConfig[] = [
 	{
 		id: "bottom-right",
 		label: "Python",
+		frontIcon: "python",
+		leftIcon: "fastapi",
+		leftGlow: "rgba(0, 150, 136, 0.55)",
+		topIcon: "grpc",
+		topGlow: "rgba(45, 212, 191, 0.55)",
 		dotColor: "#FACC15",
 		accent: "#FACC15",
 		glow: "rgba(250, 204, 21, 0.42)",
@@ -143,22 +164,46 @@ function SolidServiceCube({
 			}}
 		>
 			<span
-				className="kup-face kup-top"
+				className="kup-face kup-top overflow-hidden"
 				style={{ transform: "rotateX(90deg) translateZ(9.25cqw)" }}
 			>
 				<span
-					className="absolute inset-x-[20%] top-[44%] h-[12%] rounded-full opacity-75"
+					className="absolute inset-0"
 					style={{
-						backgroundColor: cube.accent,
-						boxShadow: `0 0 10px ${cube.glow}`,
+						background: `radial-gradient(circle at 50% 50%, ${cube.topGlow} 0%, transparent 70%)`,
+						opacity: 0.34,
 					}}
 				/>
+				<span
+					className="relative flex h-[56%] w-[56%] items-center justify-center"
+					style={{
+						filter: `drop-shadow(0 0 ${compact ? "3px" : "8px"} ${cube.topGlow})`,
+					}}
+				>
+					<TechIcon icon={cube.topIcon} className="h-full w-full" />
+				</span>
 			</span>
 
 			<span
-				className="kup-face kup-left"
+				className="kup-face kup-left overflow-hidden"
 				style={{ transform: "rotateY(-90deg) translateZ(9.25cqw)" }}
-			/>
+			>
+				<span
+					className="absolute inset-0"
+					style={{
+						background: `radial-gradient(circle at 50% 50%, ${cube.leftGlow} 0%, transparent 70%)`,
+						opacity: 0.32,
+					}}
+				/>
+				<span
+					className="relative flex h-[56%] w-[56%] items-center justify-center"
+					style={{
+						filter: `drop-shadow(0 0 ${compact ? "3px" : "8px"} ${cube.leftGlow})`,
+					}}
+				>
+					<TechIcon icon={cube.leftIcon} className="h-full w-full" />
+				</span>
+			</span>
 
 			<span
 				className="kup-face kup-back"
