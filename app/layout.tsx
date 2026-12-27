@@ -27,8 +27,13 @@ export const metadata: Metadata = {
 	title: pageTitle,
 	description: PROFILE.seoDescription,
 	icons: {
-		icon: "/microservices-logo.png",
-		apple: "/microservices-logo.png",
+		icon: [
+			{ url: "/icon-48.png", sizes: "48x48", type: "image/png" },
+			{ url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+			{ url: "/microservices-logo.png", sizes: "512x512", type: "image/png" },
+		],
+		shortcut: "/icon-48.png",
+		apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
 	},
 	alternates: {
 		canonical: "/",
@@ -57,7 +62,7 @@ export const metadata: Metadata = {
 		type: "website",
 		images: [
 			{
-				url: PROFILE.avatarPath,
+				url: PROFILE.ogImagePath,
 				width: 1200,
 				height: 630,
 				alt: `${PROFILE.fullName} - ${PROFILE.role}`,
@@ -68,7 +73,7 @@ export const metadata: Metadata = {
 		card: "summary_large_image",
 		title: pageTitle,
 		description: PROFILE.seoDescription,
-		images: [PROFILE.avatarPath],
+		images: [PROFILE.ogImagePath],
 	},
 };
 

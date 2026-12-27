@@ -247,6 +247,7 @@ export const PROFILE = {
 	telegram: "https://t.me/Thornkim_21",
 	cvPath: "/resume/Kim-Chanthorn-Resume.pdf",
 	avatarPath: "/logo.jpg",
+	ogImagePath: "/og-thumbnail.jpeg",
 
 	seoDescription:
 		"Kim Chanthorn (Thornie) is a Software Engineer based in Cambodia specializing in Java 25, Spring Boot 4 Microservices, Clean & Hexagonal Architecture, Apache Kafka, Debezium CDC, and Next.js 16 applications.",
