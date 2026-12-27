@@ -1,5 +1,15 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import {
+	DM_Sans,
+	Fira_Code,
+	IBM_Plex_Mono,
+	Inter,
+	JetBrains_Mono,
+	Newsreader,
+	Plus_Jakarta_Sans,
+	Source_Code_Pro,
+	Space_Grotesk,
+} from "next/font/google";
 import BootLoader from "@/src/components/three/BootLoader";
 import { CvModalProvider } from "@/src/context/CvModalContext";
 import { ThemeProvider } from "@/src/context/ThemeContext";
@@ -9,18 +19,76 @@ import "@/src/styles/themes.css";
 const plusJakarta = Plus_Jakarta_Sans({
 	subsets: ["latin"],
 	display: "swap",
+	preload: true,
 	variable: "--font-jakarta",
 });
 
 const jetbrainsMono = JetBrains_Mono({
 	subsets: ["latin"],
 	display: "swap",
+	preload: true,
 	variable: "--font-jetbrains",
+});
+
+const spaceGrotesk = Space_Grotesk({
+	subsets: ["latin"],
+	weight: ["400", "500", "600", "700"],
+	display: "swap",
+	preload: false,
+	variable: "--font-space",
+});
+
+const firaCode = Fira_Code({
+	subsets: ["latin"],
+	weight: ["400", "500", "600", "700"],
+	display: "swap",
+	preload: false,
+	variable: "--font-fira",
+});
+
+const dmSans = DM_Sans({
+	subsets: ["latin"],
+	weight: ["400", "500", "600", "700"],
+	display: "swap",
+	preload: false,
+	variable: "--font-dm",
+});
+
+const sourceCodePro = Source_Code_Pro({
+	subsets: ["latin"],
+	weight: ["400", "500", "600", "700"],
+	display: "swap",
+	preload: false,
+	variable: "--font-source",
+});
+
+const newsreader = Newsreader({
+	subsets: ["latin"],
+	weight: ["500", "600", "700", "800"],
+	display: "swap",
+	preload: false,
+	variable: "--font-newsreader",
+});
+
+const inter = Inter({
+	subsets: ["latin"],
+	weight: ["400", "500", "600", "700"],
+	display: "swap",
+	preload: false,
+	variable: "--font-inter",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+	subsets: ["latin"],
+	weight: ["400", "500", "600"],
+	display: "swap",
+	preload: false,
+	variable: "--font-ibm",
 });
 
 const pageTitle = `${PROFILE.fullName} | Software Engineer`;
 
-const themeBootstrapScript = `(function(){try{var t=localStorage.getItem("chanthorndev-theme-v3");var mode=(t==="spring"||t==="blueprint"||t==="light")?t:"spring";document.documentElement.setAttribute("data-theme",mode);document.documentElement.classList.toggle("dark",mode!=="light");}catch(e){document.documentElement.setAttribute("data-theme","spring");document.documentElement.classList.add("dark");}})();`;
+const themeBootstrapScript = `(function(){try{var p=localStorage.getItem("chanthorndev-theme-preset-v4");var preset=(p==="spring"||p==="catppuccin"||p==="nord"||p==="classic")?p:"spring";var m=localStorage.getItem("chanthorndev-color-mode-v4");var mode=(m==="dark"||m==="light")?m:(localStorage.getItem("chanthorndev-theme-v3")==="light"?"light":"dark");document.documentElement.setAttribute("data-theme",preset);document.documentElement.setAttribute("data-mode",mode);document.documentElement.classList.toggle("dark",mode==="dark");}catch(e){document.documentElement.setAttribute("data-theme","spring");document.documentElement.setAttribute("data-mode","dark");document.documentElement.classList.add("dark");}})();`;
 
 export const metadata: Metadata = {
 	metadataBase: new URL(PROFILE.domain),
@@ -56,13 +124,14 @@ export const metadata: Metadata = {
 	],
 	openGraph: {
 		title: pageTitle,
-		description: PROFILE.seoDescription,
+		description: PROFILE.socialDescription,
 		url: PROFILE.domain,
 		siteName: PROFILE.brandDomain,
 		type: "website",
 		images: [
 			{
 				url: PROFILE.ogImagePath,
+				type: "image/jpeg",
 				width: 1200,
 				height: 630,
 				alt: `${PROFILE.fullName} - ${PROFILE.role}`,
@@ -72,7 +141,7 @@ export const metadata: Metadata = {
 	twitter: {
 		card: "summary_large_image",
 		title: pageTitle,
-		description: PROFILE.seoDescription,
+		description: PROFILE.socialDescription,
 		images: [PROFILE.ogImagePath],
 	},
 };
@@ -138,8 +207,9 @@ export default function RootLayout({
 		<html
 			lang="en"
 			data-theme="spring"
+			data-mode="dark"
 			suppressHydrationWarning
-			className={`dark ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+			className={`dark ${plusJakarta.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} ${firaCode.variable} ${dmSans.variable} ${sourceCodePro.variable} ${newsreader.variable} ${inter.variable} ${ibmPlexMono.variable}`}
 		>
 			<head>
 				<script dangerouslySetInnerHTML={{ __html: themeBootstrapScript }} />

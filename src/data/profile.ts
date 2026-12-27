@@ -250,7 +250,9 @@ export const PROFILE = {
 	ogImagePath: "/og-thumbnail.jpeg",
 
 	seoDescription:
-		"Kim Chanthorn (Thornie) is a Software Engineer based in Cambodia specializing in Java 25, Spring Boot 4 Microservices, Clean & Hexagonal Architecture, Apache Kafka, Debezium CDC, and Next.js 16 applications.",
+		"Kim Chanthorn is a Software Engineer in Cambodia building Java 25, Spring Boot 4 microservices, Kafka CDC pipelines, and Next.js apps.",
+	socialDescription:
+		"Software Engineer building Spring Boot 4 microservices, Kafka event streams, FastAPI services, and Next.js web apps.",
 
 	footerBio:
 		"Full-Stack Software Engineer & Spring Microservices Developer based in Cambodia. Building scalable, event-driven systems from code to production.",
@@ -556,13 +558,13 @@ export const PROFILE = {
 				{
 					id: "istad-fullstack",
 					title:
-						"Full-Stack Web Development Program (Supported by MPTC & CBRD Fund)",
+						"Full-Stack Web Development (Supported by MPTC & CBRD Fund)",
 					badge: "COMPLETED",
 					filterStatus: "completed",
 				},
 				{
 					id: "istad-microservices",
-					title: "Advanced Microservices & Polyglot Software Engineering",
+					title: "Advanced Microservices Architecture",
 					badge: "IN PROGRESS",
 					filterStatus: "active",
 				},
@@ -636,7 +638,7 @@ export const PROFILE = {
 					roleNote: "OIDC, PKCE, JWT & social login",
 				},
 				{
-					name: "Python 3.14",
+					name: "Python",
 					icon: "python",
 					level: "ADVANCED",
 					segments: 4,
@@ -722,7 +724,7 @@ export const PROFILE = {
 					roleNote: "KRaft event streaming & consumer groups",
 				},
 				{
-					name: "Debezium Connect",
+					name: "Debezium CDC",
 					icon: "debezium",
 					level: "PRODUCTION",
 					segments: 4,
@@ -850,7 +852,7 @@ export const PROFILE = {
 			summary: "Secrets, service discovery, CI/CD & cloud hosting",
 			items: [
 				{
-					name: "AWS (EC2, ECS Fargate)",
+					name: "AWS",
 					icon: "aws",
 					level: "PRODUCTION",
 					segments: 4,
